@@ -59,7 +59,10 @@ describe('SearchPalette', () => {
     render(<SearchPalette initial="dune" onClose={onClose} />);
     await screen.findByText('Dune Prophecy');
     const box = screen.getByRole('searchbox');
+    // The results may still be settling on a slow machine: the first one must be active before a key moves it.
+    await waitFor(() => expect(screen.getByRole('option', { name: /Dune Library/ }).getAttribute('aria-selected')).toBe('true'));
     fireEvent.keyDown(box, { key: 'ArrowDown' });
+    await waitFor(() => expect(box.getAttribute('aria-activedescendant')).toBe('pal-t-film:1'));
     fireEvent.keyDown(box, { key: 'Enter', ctrlKey: true });
     expect(addAndFollow).toHaveBeenCalledTimes(1);
     expect(addAndFollow.mock.calls[0][0].tmdb_id).toBe(1);
