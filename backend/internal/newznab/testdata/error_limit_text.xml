@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<error code="900" description="Request limit reached. You have used 100 of 100 API requests in the last 24 hours."/>

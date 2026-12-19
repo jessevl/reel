@@ -1,0 +1,130 @@
+/*
+ * @file settings.css
+ * @description What Settings draws beyond Frameer's settings kit (which draws the pane, the phone list, the page frame,
+ * the groups, rows and statistics): the dialogs' buttons, fields and chips, the streaming services' logo tiles, the
+ * small icon buttons of an ordered list, the quality ladder of the profile dialog, the meter of a running job, and the
+ * flash of a setting reached from search.
+ * Tokens only (Frameer's tokens.css and reel.css); no colours of its own. Touch targets grow to 44 px on coarse pointers.
+ * Used by: kit.tsx (imported once there), SettingsScreen and the sections; the meter and the select also by Schedules.
+ */
+
+/* ---------- text ---------- */
+.reel-st-hint { display: block; font-size: 12px; line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
+.reel-st-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; }
+.reel-st-line > .grow { flex: 1 1 200px; min-width: 0; }
+
+/* ---------- controls ---------- */
+
+.reel-st-input, .reel-st-select { box-sizing: border-box; height: 32px; min-width: 0; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; }
+.reel-st-input { width: 240px; }
+.reel-st-input.wide { width: 100%; }
+.reel-st-input.mono { font-family: var(--font-mono); font-size: 12.5px; }
+.reel-st-input.num { width: 84px; text-align: right; font-variant-numeric: tabular-nums; }
+.reel-st-input.small { width: 76px; }
+.reel-st-input::placeholder { color: var(--ink-3); }
+.reel-st-input:disabled, .reel-st-select:disabled { opacity: 0.55; }
+.reel-st-select { max-width: 260px; }
+
+.reel-st-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 13px; border-radius: 10px; background: var(--paper-3); color: var(--ink); font-size: 12.5px; font-weight: 550; cursor: pointer; white-space: nowrap; }
+.reel-st-btn:hover { background: var(--active); }
+.reel-st-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.reel-st-btn.primary { background: var(--coral-strong); color: var(--paper); }
+.reel-st-btn.primary:hover { filter: brightness(0.95); }
+.reel-st-btn.danger { color: var(--coral-ink); }
+.reel-st-btn.quiet { background: transparent; color: var(--ink-2); }
+.reel-st-btn.quiet:hover { background: var(--hover); color: var(--ink); }
+
+.reel-st-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.reel-st-field > label { font-size: 12.5px; font-weight: 550; color: var(--ink); }
+.reel-st-error { margin: 4px 0 0; font-size: 12.5px; color: var(--reel-bad); }
+.reel-st-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.reel-st-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .reel-st-grid2, .reel-st-grid3 { grid-template-columns: minmax(0, 1fr); } }
+
+.reel-st-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 34px; padding: 4px 6px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--paper); }
+.reel-st-chips input { flex: 1 1 120px; min-width: 80px; border: 0; outline: none; background: transparent; font: inherit; font-size: 13px; color: var(--ink); height: 24px; }
+.reel-st-chips:focus-within { box-shadow: 0 0 0 2px var(--coral-line); }
+.reel-st-chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 4px 0 9px; border-radius: 999px; background: var(--paper-3); font-size: 12px; font-weight: 500; color: var(--ink); }
+.reel-st-chip button { all: unset; cursor: pointer; width: 18px; height: 18px; border-radius: 999px; display: grid; place-items: center; color: var(--ink-2); }
+.reel-st-chip button:hover { background: var(--active); color: var(--ink); }
+
+/* Toggle chips (languages, provider tiles): aria-pressed carries the state. */
+.reel-st-toggle { all: unset; box-sizing: border-box; cursor: pointer; height: 28px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; background: var(--paper-3); color: var(--ink-2); }
+.reel-st-toggle[aria-pressed='true'] { background: var(--coral-soft); color: var(--coral-ink); box-shadow: inset 0 0 0 1px var(--coral-line); }
+.reel-st-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.reel-st-dialog { display: flex; flex-direction: column; gap: 14px; padding: 6px 0 10px; }
+.reel-st-confirm { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.reel-st-confirm p { margin: 0 0 8px; }
+
+/* Lists inside a page: people, indexers, profiles, lists. */
+.reel-st-badge { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--paper-3); color: var(--ink-2); font-size: 11px; font-weight: 600; vertical-align: 1px; }
+.reel-st-badge.coral { background: var(--coral-soft); color: var(--coral-ink); }
+.reel-st-empty { padding: 14px 2px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+
+/* Streaming services: logo tiles. */
+.reel-st-providers { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.reel-st-provider { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px; border-radius: 14px; border: 1px solid var(--line); text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--ink-2); }
+.reel-st-provider img, .reel-st-provider .ph { width: 48px; height: 48px; border-radius: 11px; object-fit: cover; background: var(--paper-3); }
+.reel-st-provider[aria-pressed='true'] { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral-soft); color: var(--ink); font-weight: 600; }
+.reel-st-provider:hover { background: var(--hover); }
+
+/* Ordered list (subtitle languages, preferred terms). */
+.reel-st-order { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.reel-st-order li { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 4px 0 10px; border-radius: 10px; background: var(--paper-2); font-size: 13px; }
+.reel-st-order li > span { flex: 1; min-width: 0; }
+.reel-st-order .n { flex: none; width: 18px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.reel-st-icon { all: unset; box-sizing: border-box; cursor: pointer; width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; color: var(--ink-2); }
+.reel-st-icon:hover { background: var(--hover); color: var(--ink); }
+.reel-st-icon:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Quality ladder in the profile dialog. */
+.reel-st-ladder { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; align-items: center; font-size: 13px; }
+.reel-st-ladder .head { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.reel-st-ladder label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 30px; }
+.reel-st-ladder input[type='checkbox'], .reel-st-check input { width: 16px; height: 16px; accent-color: var(--coral); }
+.reel-st-check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; min-height: 30px; }
+
+/* Facts and logs. */
+.reel-st-meter { height: 6px; border-radius: 999px; background: var(--paper-3); overflow: hidden; width: 100%; }
+.reel-st-meter > i { display: block; height: 100%; background: var(--coral); }
+
+/* Focus: coral rings. */
+.reel-st-btn:focus-visible, .reel-st-toggle:focus-visible, .reel-st-provider:focus-visible,
+.reel-st-icon:focus-visible, .reel-st-chip button:focus-visible, .reel-st-input:focus-visible, .reel-st-select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .reel-st-input { width: 100%; }
+}
+
+@media (pointer: coarse) {
+  .reel-st-btn, .reel-st-input, .reel-st-select { height: 44px; }
+  .reel-st-toggle { height: 40px; padding: 0 14px; }
+  .reel-st-icon { width: 40px; height: 40px; }
+}
+
+/* A dialog's body scrolls inside the window; the title and the buttons stay in view (Frameer's Modal has no limit). */
+.reel-st-dialog { max-height: calc(100dvh - 180px); overflow-y: auto; overscroll-behavior: contain; margin: 0 -24px; padding: 6px 24px 14px; }
+@media (max-width: 640px) { .reel-st-dialog { max-height: calc(100dvh - 160px); margin: 0 -16px; padding: 6px 16px 14px; } }
+
+/* The quality ladder, folded by resolution. */
+.reel-st-qgroup { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.reel-st-qgroup + .reel-st-qgroup { margin-top: 6px; }
+.reel-st-qgroup > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 9px 12px; cursor: pointer; border-radius: 12px; }
+.reel-st-qgroup > summary::-webkit-details-marker { display: none; }
+.reel-st-qgroup > summary:hover { background: var(--hover); }
+.reel-st-qgroup-name { font-size: 13px; font-weight: 600; }
+.reel-st-qgroup-count { flex: 1; font-size: 12px; color: var(--ink-2); }
+.reel-st-qgroup-chev { color: var(--ink-2); transition: transform 0.18s ease; }
+.reel-st-qgroup[open] .reel-st-qgroup-chev { transform: rotate(180deg); }
+.reel-st-qgroup .reel-st-ladder { padding: 2px 12px 10px; }
+.reel-st-seg { white-space: nowrap; }
+.reel-st-ladder label { white-space: nowrap; }
+@media (max-width: 640px) { .reel-st-ladder .reel-st-input.small { width: 66px; padding-inline: 6px; } .reel-st-ladder { gap: 4px 8px; } }
+
+/* A setting reached from search flashes once. */
+@keyframes reel-st-flash { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 25%, 60% { box-shadow: 0 0 0 4px var(--coral-soft), inset 0 0 0 1px var(--coral-line); } }
+.reel-st-flash { border-radius: 16px; animation: reel-st-flash 1.6s var(--ease-out); }

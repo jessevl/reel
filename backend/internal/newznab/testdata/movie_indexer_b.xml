@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+  <channel>
+    <atom:link href="https://indexer-b.example/api" rel="self" type="application/rss+xml"/>
+    <title>Indexer B</title>
+    <description>Indexer B API Results</description>
+    <link>https://indexer-b.example/</link>
+    <language>en-gb</language>
+    <webMaster>admin@indexer-b.example Indexer B</webMaster>
+    <category/>
+    <image>
+      <url>https://indexer-b.example/assets/images/logo.png</url>
+      <title>Indexer B</title>
+      <link>https://indexer-b.example/</link>
+      <description>Visit Indexer B - Usenet Indexer</description>
+    </image>
+    <newznab:response offset="0" total="3"/>
+    <item>
+      <title>Dune.Part.Two.2024.2160p.UHD.BluRay.x265-SURCODE</title>
+      <guid isPermaLink="true">https://indexer-b.example/details/7d3a2b1c9e8f4a5b6c7d8e9f0a1b2c3d4e5f6a7b</guid>
+      <link>https://indexer-b.example/getnzb/7d3a2b1c9e8f4a5b6c7d8e9f0a1b2c3d4e5f6a7b.nzb&amp;i=48213&amp;r=BSECRETKEY456</link>
+      <comments>https://indexer-b.example/details/7d3a2b1c9e8f4a5b6c7d8e9f0a1b2c3d4e5f6a7b#comments</comments>
+      <pubDate>Sat, 1 Jun 2024 18:42:11 +0200</pubDate>
+      <category>Movies &gt; UHD</category>
+      <description>Dune.Part.Two.2024.2160p.UHD.BluRay.x265-SURCODE</description>
+      <enclosure url="https://indexer-b.example/getnzb/7d3a2b1c9e8f4a5b6c7d8e9f0a1b2c3d4e5f6a7b.nzb&amp;i=48213&amp;r=BSECRETKEY456" length="64424509440" type="application/x-nzb"/>
+      <newznab:attr name="category" value="2000"/>
+      <newznab:attr name="category" value="2045"/>
+      <newznab:attr name="files" value="132"/>
+      <newznab:attr name="grabs" value="88"/>
+      <newznab:attr name="imdb" value="15239678"/>
+      <newznab:attr name="tmdbid" value="693134"/>
+      <newznab:attr name="password" value="0"/>
+      <newznab:attr name="usenetdate" value="Sat, 01 Jun 2024 16:30:00 +0000"/>
+    </item>
+    <item>
+      <title>Dune.Part.Two.2024.1080p.WEB-DL.DDP5.1.Atmos.H.264-FLUX</title>
+      <guid isPermaLink="true">https://indexer-b.example/details/1122334455667788990011223344556677889900</guid>
+      <link>https://indexer-b.example/getnzb/1122334455667788990011223344556677889900.nzb&amp;i=48213&amp;r=BSECRETKEY456</link>
+      <comments>https://indexer-b.example/details/1122334455667788990011223344556677889900#comments</comments>
+      <pubDate>Tue, 16 Apr 2024 07:05:59 +0000</pubDate>
+      <category>Movies &gt; HD</category>
+      <description>Dune Part Two&nbsp;1080p</description>
+      <enclosure url="https://indexer-b.example/getnzb/1122334455667788990011223344556677889900.nzb&amp;i=48213&amp;r=BSECRETKEY456" length="11274289152" type="application/x-nzb"/>
+      <newznab:attr name="category" value="2000"/>
+      <newznab:attr name="category" value="2040"/>
+      <newznab:attr name="grabs" value="2311"/>
+      <newznab:attr name="imdb" value="15239678"/>
+      <newznab:attr name="password" value="1"/>
+    </item>
+    <item>
+      <title>Dune.Part.Two.2024.PROPER.1080p.WEB.H264-broken</title>
+      <guid isPermaLink="true">https://indexer-b.example/details/deadbeefdeadbeefdeadbeefdeadbeefdeadbeef</guid>
+      <pubDate>Tue, 16 Apr 2024 08:00:00 +0000</pubDate>
+      <category>Movies &gt; HD</category>
+      <newznab:attr name="category" value="2040"/>
+    </item>
+  </channel>
+</rss>

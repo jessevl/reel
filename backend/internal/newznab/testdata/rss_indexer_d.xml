@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+<channel>
+<atom:link href="https://api.indexer-d.example/api" rel="self" type="application/rss+xml" />
+<title>indexer-d.example</title>
+<description>indexer-d.example API Results</description>
+<link>https://indexer-d.example/</link>
+<language>en-gb</language>
+<webMaster>admin@indexer-d.example (indexer-d.example)</webMaster>
+<category></category>
+<newznab:response offset="0" total="125" />
+<item>
+<title>Shrinking.S02E08.720p.ATVP.WEB-DL.DDP5.1.H.264-NTb</title>
+<guid isPermaLink="true">https://indexer-d.example/details/5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a</guid>
+<link>https://api.indexer-d.example/getnzb/5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a.nzb&amp;i=99&amp;r=SUKEY0001</link>
+<comments>https://indexer-d.example/details/5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a#comments</comments>
+<pubDate>Thu, 14 Nov 2026 07:58:02 +0000</pubDate>
+<category>TV &gt; HD</category>
+<description>Shrinking.S02E08.720p.ATVP.WEB-DL.DDP5.1.H.264-NTb</description>
+<enclosure url="https://api.indexer-d.example/getnzb/5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a.nzb&amp;i=99&amp;r=SUKEY0001" length="1503238553" type="application/x-nzb" />
+<newznab:attr name="category" value="5000" />
+<newznab:attr name="category" value="5040" />
+<newznab:attr name="size" value="1503238553" />
+<newznab:attr name="season" value="2" />
+<newznab:attr name="episode" value="8" />
+</item>
+<item>
+<title>Andor.S02E01.2160p.DSNP.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-FLUX</title>
+<guid isPermaLink="true">https://indexer-d.example/details/6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b</guid>
+<link>https://api.indexer-d.example/getnzb/6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b.nzb&amp;i=99&amp;r=SUKEY0001</link>
+<pubDate>Thu, 14 Nov 2026 09:12:45 +0000</pubDate>
+<category>TV &gt; UHD</category>
+<enclosure url="https://api.indexer-d.example/getnzb/6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b.nzb&amp;i=99&amp;r=SUKEY0001" length="8589934592" type="application/x-nzb" />
+<newznab:attr name="category" value="5045" />
+</item>
+<item>
+<title>The.Substance.2024.1080p.MUBI.WEB-DL.DDP5.1.H.264-FLUX</title>
+<guid isPermaLink="true">https://indexer-d.example/details/7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c</guid>
+<link>https://api.indexer-d.example/getnzb/7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c.nzb&amp;i=99&amp;r=SUKEY0001</link>
+<pubDate>Thu, 14 Nov 2026 08:30:00 +0000</pubDate>
+<category>Movies &gt; HD</category>
+<enclosure url="https://api.indexer-d.example/getnzb/7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c.nzb&amp;i=99&amp;r=SUKEY0001" length="6012954214" type="application/x-nzb" />
+<newznab:attr name="category" value="2040" />
+</item>
+</channel>
+</rss>

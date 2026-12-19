@@ -1,0 +1,65 @@
+{
+  "adult": false,
+  "backdrop_path": "/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg",
+  "belongs_to_collection": {"id": 726871, "name": "Dune Collectie", "poster_path": "/wcVafar6Efk3YgFvh8oZQ4yHL6H.jpg", "backdrop_path": "/ygVSGv86R0BTOKJIb8RQ1sFxs4q.jpg"},
+  "budget": 190000000,
+  "genres": [{"id": 878, "name": "Sciencefiction"}, {"id": 12, "name": "Avontuur"}],
+  "homepage": "https://www.dunemovie.com",
+  "id": 693134,
+  "imdb_id": "tt15239678",
+  "origin_country": ["US"],
+  "original_language": "en",
+  "original_title": "Dune: Part Two",
+  "overview": "",
+  "popularity": 183.4,
+  "poster_path": "/czembW0Rk1Ke7lCJGahbOhdCuhV.jpg",
+  "production_companies": [
+    {"id": 923, "logo_path": "/8M99Dkt23MjQMTTWukq4m5XsEuo.png", "name": "Legendary Pictures", "origin_country": "US"}
+  ],
+  "release_date": "2024-02-27",
+  "revenue": 714444358,
+  "runtime": 167,
+  "status": "Released",
+  "tagline": "",
+  "title": "Dune: Part Two",
+  "video": false,
+  "vote_average": 8.2,
+  "vote_count": 6200,
+  "alternative_titles": {
+    "titles": [
+      {"iso_3166_1": "NL", "title": "Dune: Deel Twee", "type": ""},
+      {"iso_3166_1": "FR", "title": "Dune : Deuxième partie", "type": ""},
+      {"iso_3166_1": "US", "title": "Dune 2", "type": "informal"}
+    ]
+  },
+  "credits": {
+    "cast": [
+      {"adult": false, "gender": 2, "id": 1190668, "known_for_department": "Acting", "name": "Timothée Chalamet", "original_name": "Timothée Chalamet", "popularity": 80.1, "profile_path": "/BE2sdjpgsa2rNTFa66f7upkaOP.jpg", "cast_id": 1, "character": "Paul Atreides", "credit_id": "61a7c1b5b7b7b5004c7b8e1c", "order": 0}
+    ],
+    "crew": [
+      {"adult": false, "gender": 2, "id": 137427, "known_for_department": "Directing", "name": "Denis Villeneuve", "original_name": "Denis Villeneuve", "popularity": 9.2, "profile_path": "/zdDx9Xs93UIrJFWYApYR28J8M6b.jpg", "credit_id": "61a7c1f0b7b7b5004c7b8e2a", "department": "Directing", "job": "Director"}
+    ]
+  },
+  "external_ids": {"imdb_id": "tt15239678", "wikidata_id": "Q105361637", "facebook_id": null, "instagram_id": null, "twitter_id": null},
+  "images": {"backdrops": [], "logos": [{"aspect_ratio": 3.0, "height": 600, "iso_639_1": "en", "file_path": "/v9PEcLJp6HBqWuoEnD4iX8DcAaW.png", "vote_average": 5.4, "vote_count": 3, "width": 1800}], "posters": []},
+  "recommendations": {"page": 1, "results": [{"adult": false, "backdrop_path": null, "id": 438631, "title": "Dune", "original_language": "en", "original_title": "Dune", "overview": "", "poster_path": "/d5NXSklXo0qyIYkgV94XAgMIckC.jpg", "media_type": "movie", "genre_ids": [878, 12], "popularity": 120.0, "release_date": "2021-09-15", "video": false, "vote_average": 7.8, "vote_count": 12000}], "total_pages": 1, "total_results": 1},
+  "similar": {"page": 1, "results": [{"adult": false, "backdrop_path": null, "genre_ids": [878], "id": 335984, "original_language": "en", "original_title": "Blade Runner 2049", "overview": "", "popularity": 50.0, "poster_path": "/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg", "release_date": "2017-10-04", "title": "Blade Runner 2049", "video": false, "vote_average": 7.6, "vote_count": 13000}], "total_pages": 1, "total_results": 1},
+  "videos": {"results": [{"iso_639_1": "en", "iso_3166_1": "US", "name": "Official Trailer 3", "key": "Way9Dexny3w", "site": "YouTube", "size": 2160, "type": "Trailer", "official": true, "published_at": "2023-12-21T15:00:00.000Z", "id": "65845ef4e9da6900b8b8a6c2"}]},
+  "watch/providers": {"results": {"NL": {"link": "https://www.themoviedb.org/movie/693134-dune-part-two/watch?locale=NL", "flatrate": [{"logo_path": "/5NyLm42TmCqCMOZFvH4fcoSNKEW.jpg", "provider_id": 1899, "provider_name": "HBO Max", "display_priority": 3}], "rent": [{"logo_path": "/9ghgSC0MA082EL6HLCW3GalykFD.jpg", "provider_id": 2, "provider_name": "Apple TV", "display_priority": 4}]}}},
+  "release_dates": {
+    "results": [
+      {"iso_3166_1": "NL", "release_dates": [
+        {"certification": "12", "descriptors": [], "iso_639_1": "", "note": "", "release_date": "2024-02-28T00:00:00.000Z", "type": 3},
+        {"certification": "", "descriptors": [], "iso_639_1": "", "note": "Pathé Thuis", "release_date": "2024-04-25T00:00:00.000Z", "type": 4}
+      ]},
+      {"iso_3166_1": "US", "release_dates": [
+        {"certification": "PG-13", "descriptors": [], "iso_639_1": "", "note": "", "release_date": "2024-03-01T00:00:00.000Z", "type": 3},
+        {"certification": "PG-13", "descriptors": [], "iso_639_1": "", "note": "", "release_date": "2024-04-16T00:00:00.000Z", "type": 4},
+        {"certification": "PG-13", "descriptors": [], "iso_639_1": "", "note": "Max", "release_date": "2024-05-21T00:00:00.000Z", "type": 4}
+      ]},
+      {"iso_3166_1": "DE", "release_dates": [
+        {"certification": "12", "descriptors": [], "iso_639_1": "", "note": "", "release_date": "2024-02-29T00:00:00.000Z", "type": 3}
+      ]}
+    ]
+  }
+}

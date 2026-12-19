@@ -1,0 +1,14 @@
+/*
+ * @file reel-mark.css
+ * @description Motion of the Reel mark (docs/design/mark.md): inside a hovered or focused link or button the mark lifts 1.5 px, as the other suite marks do, and the play mark nudges 0.9 grid units (Frameer's suite-mark.css, imported here). With `data-spinning` (the sign-in art) the play mark pulses on its own. Reduced motion stops all of it.
+ * Used by: ReelMark.
+ */
+@import '../../frameer/src/styles/suite-mark.css';
+
+.reel-mark { display: block; flex: none; }
+.reel-mark svg { display: block; transition: transform var(--dur-gentle) var(--spring); }
+:is(a, button, .icon-hv):is(:hover, :focus-visible) .reel-mark svg { transform: translateY(-1.5px); }
+:is(a, button, .icon-hv):active .reel-mark svg { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) {
+  .reel-mark svg { transform: none !important; transition: none !important; }
+}

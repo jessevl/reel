@@ -1,0 +1,85 @@
+/*
+ * @file subtitles.css
+ * @description Subtitle fixing: the chooser panel (docked right like the release panel, over the page when narrow),
+ * candidates with a score bar, Activity › Subtitles' rows with language chips, and the sites card.
+ * Used by: SubtitlePanel, SubtitlesView, SubtitleSplit.
+ */
+
+/* A page with the chooser beside it. */
+.sb-split { flex: 1; min-height: 0; display: flex; position: relative; }
+/* Positioned, so the page's docked bar spans the main column and the panel draws its own heading beside it. */
+.sb-main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.sb-split [role="radiogroup"] button { white-space: nowrap; }
+
+.sb-panel {
+  width: 440px; flex: none; display: flex; flex-direction: column; min-height: 0;
+  border-left: 1px solid var(--line); background: var(--paper-2);
+  animation: sb-lift var(--dur-gentle, 320ms) var(--spring, cubic-bezier(0.2, 0.9, 0.25, 1.15)) both;
+}
+@media (max-width: 1180px) {
+  .sb-panel { position: absolute; top: 0; right: 0; bottom: 0; z-index: 25; box-shadow: var(--shadow-float); max-width: 92%; }
+}
+@keyframes sb-lift { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.sb-panel-head { height: var(--bar-height, 56px); flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--line); }
+.sb-panel-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 14.5px; font-weight: 640; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; outline: none; }
+.sb-round { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; color: var(--ink-2); flex: none; }
+.sb-round:hover { background: var(--hover, var(--paper-3)); color: var(--ink); }
+.sb-panel-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sb-panel-body.in-sheet { height: 72dvh; }
+.sb-panel-sub { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.sb-panel-sub p { flex: 1; margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.sb-lang { height: 28px; border-radius: 8px; border: 1px solid var(--line-2, var(--line)); background: var(--paper); color: var(--ink); font-size: 12.5px; padding: 0 6px; }
+.sb-panel-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sb-wait { display: grid; place-items: center; padding: 40px 0; }
+.sb-note { margin: 12px 16px; padding: 10px 12px; border-radius: 10px; background: var(--reel-warn-soft); color: var(--ink); font-size: 12.5px; }
+.sb-note.bad { background: var(--reel-bad-soft); color: var(--reel-bad); }
+.sb-note ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); }
+.sb-none, .sb-current { margin: 0; padding: 14px 16px; color: var(--ink-2); font-size: 13px; }
+.sb-current { padding-bottom: 4px; }
+.sb-cands { list-style: none; margin: 0; padding: 0; }
+.sb-cand { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.sb-cand.best { background: var(--coral-soft); box-shadow: inset 0 0 0 1px var(--coral-line); border-radius: 10px; }
+.sb-cand.no { opacity: 0.72; }
+.sb-score { width: 46px; flex: none; text-align: center; }
+.sb-score b { display: block; font-size: 20px; font-weight: 720; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.sb-score.ok b { color: var(--reel-ok); }
+.sb-score.warn b { color: var(--reel-warn); }
+.sb-bar { display: block; height: 4px; border-radius: 4px; background: var(--paper-3); margin-top: 4px; overflow: hidden; }
+.sb-bar > i { display: block; height: 100%; border-radius: 4px; }
+.sb-score.ok .sb-bar > i { background: var(--reel-ok); }
+.sb-score.warn .sb-bar > i { background: var(--reel-warn); }
+.sb-cand-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sb-cand-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sb-site { font-size: 13px; font-weight: 600; color: var(--ink); }
+.sb-release { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); word-break: break-all; line-height: 1.45; }
+.sb-why { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.sb-why.warn { color: var(--reel-warn); }
+.sb-acts { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
+.sb-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 560; color: var(--ink-2); }
+.sb-link:hover { color: var(--ink); }
+.sb-panel-foot { flex: none; display: flex; gap: 8px; padding: 12px 16px calc(12px + var(--safe-bottom, 0px)); border-top: 1px solid var(--line); background: var(--paper-2); }
+
+/* Activity › Subtitles. */
+.sb-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.sb-tools .sb-grow { flex: 1; }
+.sb-tools .sb-next { font-size: 12.5px; color: var(--ink-2); }
+.sb-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 11px 16px; }
+.sb-row.cur { background: var(--coral-soft, var(--paper-3)); box-shadow: inset 0 0 0 1px var(--coral-line); border-radius: 10px; }
+.sb-poster { width: 34px; aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; background: var(--paper-3); }
+.sb-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sb-row-name { font-size: 14px; font-weight: 580; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-row-name a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.sb-row-line { font-size: 12.5px; color: var(--ink-2); }
+.sb-row-langs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 768px) {
+  .sb-row { grid-template-columns: 34px minmax(0, 1fr) auto; }
+  .sb-row-langs { grid-column: 2; justify-content: flex-start; }
+  .sb-row .sb-choose { grid-row: 1; grid-column: 3; }
+}
+
+.sb-sites { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--radius-list, 16px); border: 1px solid var(--line); background: var(--paper); }
+.sb-sites h3 { margin: 0; font-size: 13.5px; font-weight: 600; }
+.sb-sites-list { display: flex; gap: 8px; flex-wrap: wrap; }
+.sb-site-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2, var(--line)); font-size: 12.5px; }
+.sb-site-pill b { font-weight: 600; }
+.sb-sites p { margin: 0; font-size: 12.5px; color: var(--ink-2); }

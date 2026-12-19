@@ -1,0 +1,47 @@
+# Reel for Yard (docs/api/suite.md in the Yard repository). Yard copies this file at release, fills the variables
+# below and deploys it; do not edit the values by hand. For a plain Docker install use docker-compose.yml.
+#
+# Reel joins Yard's media network so it reaches SABnzbd by name, and mounts the media-stack tree as /data like the
+# other media apps, so finished downloads are hardlinked into the library. It runs as Yard's share account with
+# UMASK 002 so the files it writes stay editable over the SMB share.
+services:
+  reel:
+    image: ghcr.io/jessevl/reel:0.2.11
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3014:3014"
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      REEL_PUBLIC_URL: ${REEL_PUBLIC_URL}
+      REEL_SETUP_TOKEN: ${REEL_SETUP_TOKEN}
+      REEL_TRUSTED_PROXY_HEADERS: ${REEL_TRUSTED_PROXY_HEADERS}
+      REEL_SABNZBD_URL: ${REEL_SABNZBD_URL}
+      REEL_SABNZBD_API_KEY: ${REEL_SABNZBD_API_KEY}
+      # Both set by Yard make Reel managed by it; empty, Reel keeps its own accounts.
+      REEL_YARD_URL: ${REEL_YARD_URL}
+      REEL_SUITE_SECRET: ${REEL_SUITE_SECRET}
+      PUID: ${PUID}
+      PGID: ${PGID}
+      UMASK: "002"
+    volumes:
+      - ./data:/config
+      - ${MEDIA_ROOT}:/data
+    networks:
+      - yard-media
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3014/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    labels:
+      yard.name: Reel
+      yard.web-port: "3014"
+      yard.health-url: /health
+      yard.backup.mode: stop
+      # The media tree is shared with SABnzbd and the share: files, not Reel's app data (Storage and Backups).
+      yard.files: /data
+      yard.files.owned: /data/media
+networks:
+  yard-media:
+    external: true

@@ -1,0 +1,144 @@
+/*
+ * @file importFiles.css
+ * @description Settings › Import files: the folder field, the counts line, the table of files (checkbox, file name in
+ * mono, what Reel thinks it is with a small poster, the confidence chip, quality, size, Change), the "Which title is
+ * this?" panel a row opens, the adopt bar that stays in view at the foot, the results and the folder browser.
+ * Phone (under 760 px): each file is a stacked card instead of a table row. Tokens only (Frameer's tokens.css and
+ * reel.css); no colours of its own.
+ * Used by: ImportFilesSection, ImportFilesParts.
+ */
+
+.reel-if { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* The folder line. */
+.reel-if-folder { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.reel-if-path { flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2); }
+.reel-if-path:focus-within { box-shadow: 0 0 0 2px var(--coral-line); }
+.reel-if-path input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--ink); font-family: var(--font-mono); font-size: 13px; height: 100%; }
+.reel-if-path input::placeholder { color: var(--ink-3); font-family: var(--font-sans, inherit); }
+.reel-if-folder .reel-st-btn { height: 40px; padding: 0 16px; border-radius: 12px; font-size: 13px; }
+
+/* Counts and the line that says what was read. */
+.reel-if-filters { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
+.reel-if-filters .grow { flex: 1; }
+.reel-if-segs { max-width: 100%; }
+.reel-if-read { font-size: 12.5px; color: var(--ink-2); }
+
+/* The table. */
+.reel-if-table { border: 1px solid var(--line); border-radius: var(--radius-list, 18px); background: var(--paper); overflow: hidden; }
+.reel-if-row { display: grid; grid-template-columns: 22px minmax(0, 1.25fr) minmax(0, 1fr) 104px 112px 72px 64px; grid-template-areas: 'check file match conf quality size change'; gap: 12px; align-items: center; padding: 9px 16px; }
+.reel-if-head { background: var(--paper-2); padding-top: 8px; padding-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.reel-if-item { border-top: 1px solid var(--line); }
+.reel-if-item[data-open='true'] { background: var(--paper-2); }
+.reel-if-check { grid-area: check; display: flex; }
+.reel-if-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--coral); cursor: pointer; }
+.reel-if-check input:disabled { cursor: not-allowed; opacity: 0.4; }
+.reel-if-file { grid-area: file; min-width: 0; display: flex; flex-direction: column; }
+.reel-if-file b { font-family: var(--font-mono); font-size: 11.5px; font-weight: 450; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-file small { font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-match { grid-area: match; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.reel-if-poster { width: 26px; flex: none; }
+.reel-if-poster.empty { height: 39px; border-radius: 5px; background: var(--paper-3); }
+.reel-if-match-text { min-width: 0; display: flex; flex-direction: column; }
+.reel-if-match-text b { font-size: 13px; font-weight: 500; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-match-text b.none { color: var(--ink-3); font-weight: 450; }
+.reel-if-match-text small { font-size: 11.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-conf { grid-area: conf; min-width: 0; }
+.reel-if-quality { grid-area: quality; font-family: var(--font-mono); font-size: 11px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-quality.none { color: var(--ink-3); }
+.reel-if-size { grid-area: size; font-size: 12.5px; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reel-if-change { grid-area: change; justify-self: end; all: unset; box-sizing: border-box; cursor: pointer; font-size: 12.5px; font-weight: 560; color: var(--coral-ink); padding: 4px 6px; border-radius: 8px; text-align: right; }
+.reel-if-change:hover { background: var(--hover); }
+.reel-if-change:focus-visible { outline: 2px solid var(--coral-line); outline-offset: 1px; }
+.reel-if-more { border-top: 1px solid var(--line); padding: 10px 16px; display: flex; justify-content: center; }
+
+/* "Which title is this?" */
+.reel-if-pick { margin: 0 16px 14px 50px; padding: 14px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-pill); display: flex; flex-direction: column; gap: 10px; }
+.reel-if-pick h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.reel-if-pick-why { margin: -4px 0 0; font-size: 12px; color: var(--ink-2); }
+.reel-if-pick-search { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.reel-if-search { flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-3); }
+.reel-if-search:focus-within { border-color: var(--coral-line); box-shadow: 0 0 0 4px var(--coral-soft); }
+.reel-if-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 13px; color: var(--ink); height: 100%; }
+.reel-if-search input::-webkit-search-cancel-button { appearance: none; -webkit-appearance: none; display: none; }
+.reel-if-cands { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.reel-if-cand { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); min-width: 0; max-width: 260px; }
+.reel-if-cand:hover { background: var(--hover); }
+.reel-if-cand[aria-pressed='true'] { border-color: var(--coral-line); background: var(--coral-soft); }
+.reel-if-cand:focus-visible { outline: 2px solid var(--coral-line); outline-offset: 2px; }
+.reel-if-cand .reel-if-poster { width: 32px; }
+.reel-if-cand-text { min-width: 0; display: flex; flex-direction: column; }
+.reel-if-cand-text b { font-size: 13px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-cand-text small { font-size: 12px; color: var(--ink-2); }
+.reel-if-pick-foot { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.reel-if-ep { display: flex; gap: 8px; align-items: flex-end; margin-right: auto; }
+.reel-if-ep label { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--ink-2); }
+.reel-if-ep .reel-st-input { width: 72px; }
+.reel-if-ep-note { font-size: 12px; color: var(--ink-2); padding-bottom: 7px; }
+.reel-if-pick-empty { font-size: 12.5px; color: var(--ink-2); }
+
+/* The adopt bar: stays in view at the foot of the page while the list scrolls. */
+.reel-if-adopt { position: sticky; bottom: 12px; z-index: 2; display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; padding: 14px 18px; border-radius: 16px; background: var(--paper-2); border: 1px solid var(--line); box-shadow: var(--shadow-pill); }
+.reel-if-adopt-text { flex: 1 1 320px; min-width: 0; }
+.reel-if-adopt-text b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.reel-if-adopt-text p { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.reel-if-modes { display: flex; gap: 14px; align-items: center; border: 0; margin: 0; padding: 0; }
+.reel-if-modes label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.reel-if-modes input { width: 16px; height: 16px; margin: 0; accent-color: var(--coral); }
+
+/* Progress, results. */
+.reel-if-progress { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: var(--paper-2); font-size: 13px; color: var(--ink-2); }
+.reel-if-results { border: 1px solid var(--line); border-radius: var(--radius-list, 18px); background: var(--paper); overflow: hidden; }
+.reel-if-result { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 10px 16px; border-top: 1px solid var(--line); }
+.reel-if-result:first-child { border-top: 0; }
+.reel-if-result b { font-family: var(--font-mono); font-size: 11.5px; font-weight: 450; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-result p { grid-column: 2; margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.reel-if-titles { display: flex; flex-wrap: wrap; gap: 8px; }
+.reel-if-title-link { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 4px; border-radius: 999px; background: var(--paper-3); color: var(--ink); font-size: 12.5px; font-weight: 550; text-decoration: none; }
+.reel-if-title-link:hover { background: var(--active); }
+.reel-if-title-link .reel-if-poster { width: 18px; }
+.reel-if-title-link .reel-pic { border-radius: 999px; aspect-ratio: 1; }
+
+/* The folder browser. */
+.reel-if-places { display: flex; flex-wrap: wrap; gap: 6px; }
+.reel-if-places .reel-st-toggle { max-width: 100%; }
+.reel-if-places .reel-st-toggle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-here { display: flex; align-items: center; gap: 8px; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); }
+.reel-if-here span { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.reel-if-dirs { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; max-height: 340px; overflow-y: auto; overscroll-behavior: contain; }
+.reel-if-dir { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink); }
+.reel-if-dir:first-child { border-top: 0; }
+.reel-if-dir:hover { background: var(--hover); }
+.reel-if-dir:focus-visible { outline: 2px solid var(--coral-line); outline-offset: -2px; }
+.reel-if-dir[aria-disabled='true'] { color: var(--ink-3); cursor: default; }
+.reel-if-dir[aria-disabled='true']:hover { background: transparent; }
+.reel-if-dir > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-if-dir .reel-st-badge { flex: none; }
+.reel-if-dirs-empty { padding: 14px 12px; font-size: 12.5px; color: var(--ink-2); }
+
+/* Phone: a stacked card per file. */
+@media (max-width: 760px) {
+  .reel-if-head { display: none; }
+  .reel-if-row { grid-template-columns: 22px auto minmax(0, 1fr) auto; grid-template-areas: 'check match match change' 'check file file file' 'check conf quality size'; gap: 6px 10px; padding: 12px 14px; align-items: center; }
+  .reel-if-match .reel-if-poster { width: 34px; }
+  .reel-if-match .reel-if-poster.empty { height: 51px; }
+  .reel-if-match-text b { font-size: 14px; }
+  .reel-if-check { align-self: start; padding-top: 2px; }
+  .reel-if-pick { margin: 0 12px 12px; }
+  .reel-if-adopt { position: static; }
+  .reel-if-segs { width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px 2px; overflow-x: auto; scrollbar-width: none; }
+  .reel-if-segs::-webkit-scrollbar { display: none; }
+  .reel-if-cands { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .reel-if-cands::-webkit-scrollbar { display: none; }
+  .reel-if-cand { flex: none; }
+  .reel-if-modes { width: 100%; }
+  .reel-if-adopt .reel-st-btn { flex: 1 1 100%; }
+  .reel-if-result { grid-template-columns: minmax(0, 1fr); }
+  .reel-if-result p { grid-column: 1; }
+}
+
+@media (pointer: coarse) {
+  .reel-if-check input, .reel-if-modes input { width: 20px; height: 20px; }
+  .reel-if-change { padding: 10px 8px; }
+  .reel-if-dir { min-height: 46px; }
+}

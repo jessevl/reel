@@ -1,0 +1,121 @@
+/**
+ * @file problems.css
+ * @description The report form (kind cards, detail chips, the note of what Reel knows, Then), the player's side
+ * sheet that holds it, and the rows of Activity › Problems. Rules: Frameer's and Reel's tokens only (no new hex
+ * colours); coral marks the chosen kind, the chosen detail and the primary action; the sheet is paper in the app's
+ * theme even over the player's dark stage.
+ * Used by: ReportForm, ReportDialog, ProblemsView, components/player/ReportSheet.
+ */
+
+.pr-form { display: grid; gap: 16px; color: var(--ink); }
+.pr-form.compact { gap: 12px; }
+.pr-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pr-kind {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 52px; text-align: left; cursor: pointer;
+  border-radius: 14px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.pr-kind > span { display: grid; gap: 1px; min-width: 0; }
+.pr-kind b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.pr-kind small { font-size: 12px; color: var(--ink-2); line-height: 1.3; }
+.pr-kind:hover { background: var(--hover); }
+.pr-kind[aria-pressed="true"] { background: var(--coral-soft); border-color: var(--coral-line); color: var(--coral); }
+
+.pr-group { display: grid; gap: 8px; min-width: 0; border: 0; margin: 0; padding: 0; }
+.pr-label { font-size: 12.5px; font-weight: 600; color: var(--ink); padding: 0; }
+.pr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-chip {
+  height: 30px; padding: 0 12px; border-radius: 999px; border: 0; font: inherit; font-size: 12.5px; font-weight: 540; cursor: pointer;
+  background: var(--paper-3); color: var(--ink-2);
+}
+.pr-chip:hover { color: var(--ink); }
+.pr-chip[aria-pressed="true"] { background: var(--coral-soft); color: var(--coral-ink); box-shadow: inset 0 0 0 1px var(--coral-line); }
+.compact .pr-chip { height: 36px; padding: 0 14px; font-size: 13px; }
+
+.pr-knew { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink-2); }
+.pr-knew > svg { flex: none; margin-top: 2px; }
+.pr-knew p { margin: 0; font-size: 12.5px; line-height: 1.5; }
+.pr-knew b { color: var(--ink); font-weight: 650; }
+
+.pr-note {
+  width: 100%; resize: vertical; min-height: 64px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-2);
+  background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; line-height: 1.45; user-select: text; -webkit-user-select: text;
+}
+.compact .pr-note { min-height: 48px; }
+.pr-note::placeholder { color: var(--ink-3); }
+.pr-note:focus { outline: none; border-color: var(--coral-line); box-shadow: 0 0 0 4px var(--coral-soft); }
+
+.pr-then { gap: 10px; }
+.pr-then legend { margin-bottom: 10px; }
+.pr-radio { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; cursor: pointer; }
+.pr-radio input { width: 16px; height: 16px; margin: 2px 0 0; flex: none; accent-color: var(--coral); }
+.pr-radio > span { display: grid; gap: 1px; }
+.pr-radio small { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+
+.pr-release { margin: 0; font-size: 11px; color: var(--ink-3); word-break: break-all; }
+
+.pr-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.pr-select {
+  height: 38px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink);
+  font: inherit; font-size: 13.5px; max-width: 100%;
+}
+
+.pr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  text-decoration: none; white-space: nowrap;
+}
+.pr-btn:hover { background: var(--hover); }
+.pr-btn.primary { background: var(--coral-strong); border-color: transparent; color: white; }
+.pr-btn.primary:hover { filter: brightness(1.06); }
+.pr-btn:disabled { opacity: 0.5; cursor: default; filter: none; }
+.pr-btn.block { width: 100%; height: 48px; font-size: 15px; }
+
+.pr-next { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 24px 8px; color: var(--reel-ok); }
+.pr-next p { margin: 0; max-width: 34ch; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.pr-next b { color: var(--ink); }
+.pr-next-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
+
+/* The player's side sheet (desktop): paper in the app's theme over the dark stage. */
+.pr-sheet {
+  position: absolute; top: 20px; right: 20px; bottom: 20px; z-index: 12; width: min(420px, calc(100vw - 40px));
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--paper); color: var(--ink);
+  color-scheme: light; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6); user-select: text; -webkit-user-select: text;
+  animation: pr-in 0.22s var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)) both;
+}
+html.dark .pr-sheet { color-scheme: dark; }
+@keyframes pr-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.pr-sheet-head { display: flex; align-items: flex-start; gap: 10px; padding: 20px 22px 14px; border-bottom: 1px solid var(--line); }
+.pr-sheet-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.pr-sheet-head > div { flex: 1; min-width: 0; }
+.pr-close { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.pr-close:hover { background: var(--hover); color: var(--ink); }
+.pr-sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 22px; }
+.pr-sheet-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--line); background: var(--paper-2); }
+
+/* The phone's bottom sheet: the subheading under MobileSheet's title, Send across the foot. */
+.pr-phone { display: grid; gap: 14px; padding: 4px 18px calc(18px + var(--safe-bottom, 0px)); color: var(--ink); }
+
+/* Activity › Problems. */
+.pr-row { display: flex; gap: 14px; padding: 16px; }
+.pr-row.done { opacity: 0.62; }
+.pr-row-poster { width: 46px; flex: none; }
+.pr-row-body { display: grid; gap: 5px; flex: 1; min-width: 0; }
+.pr-row-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.pr-row-title { font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.pr-row-title:hover { text-decoration: underline; text-underline-offset: 2px; }
+.pr-row-who { font-size: 12.5px; color: var(--ink-2); }
+.pr-row-line { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.pr-row-line .quiet { color: var(--ink-2); }
+.pr-row-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.pr-row-meter { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.pr-row-meter .reel-meter { width: 220px; max-width: 100%; }
+.pr-row-meter span { font-size: 12.5px; color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }
+.pr-link { background: none; border: 0; padding: 0; font: inherit; color: var(--coral-ink); cursor: pointer; }
+.pr-link:hover { text-decoration: underline; }
+.reel-chip[data-state="warn"] { color: var(--reel-warn); background: var(--reel-warn-soft); }
+
+@media (max-width: 768px) {
+  .pr-row { padding: 14px 12px; gap: 12px; }
+  .pr-row-poster { width: 40px; }
+}

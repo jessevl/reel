@@ -1,0 +1,53 @@
+/*
+ * @file palette.css
+ * @description The search palette over the page: a dimmed backdrop, the box, the kind switch, grouped results, the key hints. On a phone it fills the screen: no backdrop gap, 16 px input, 52 px rows, Cancel instead of the key hints.
+ * Used by: SearchPalette.
+ */
+.reel-pal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(28, 27, 26, 0.28); display: flex; justify-content: center; padding-top: 12vh; animation: reel-pal-fade var(--dur-quick) ease both; }
+.reel-pal { width: min(600px, 92vw); max-height: 70vh; display: flex; flex-direction: column; border-radius: 18px; background: var(--paper); box-shadow: var(--shadow-float), 0 0 0 1px var(--line); overflow: hidden; align-self: flex-start; animation: reel-pal-in var(--dur-gentle) var(--ease-out) both; }
+.reel-pal-box { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.reel-pal-box input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: inherit; font-size: 16px; color: var(--ink); }
+.reel-pal-box input::-webkit-search-cancel-button { display: none; }
+.reel-pal kbd { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); border: 1px solid var(--line-2); border-radius: 6px; padding: 0 5px; line-height: 18px; background: var(--paper-2); }
+.reel-pal-busy { width: 14px; height: 14px; border-radius: 9999px; border: 2px solid var(--line-2); border-top-color: var(--coral); animation: reel-spin 0.8s linear infinite; }
+.reel-pal-list { overflow-y: auto; flex: 1; min-height: 120px; padding: 6px 8px 8px; }
+.reel-pal-group { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); padding: 10px 8px 6px; }
+.reel-pal-hit { display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 10px; cursor: pointer; }
+.reel-pal-hit[aria-selected="true"] { background: var(--hover); }
+.reel-pal-poster { width: 28px; flex: none; border-radius: 5px !important; }
+.reel-pal-icon { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--paper-3); color: var(--ink-2); }
+.reel-pal-text { flex: 1; min-width: 0; display: grid; }
+.reel-pal-title { font-size: 13.5px; font-weight: 580; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-pal-line { font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel-pal-none { margin: 0; padding: 18px 10px; font-size: 13px; color: var(--ink-2); }
+.reel-pal-foot { display: flex; gap: 16px; white-space: nowrap; flex-wrap: wrap; padding: 8px 16px; border-top: 1px solid var(--line); background: var(--paper-2); font-size: 12px; color: var(--ink-2); }
+.reel-pal-foot kbd { margin-right: 3px; }
+@keyframes reel-pal-fade { from { opacity: 0; } }
+@keyframes reel-pal-in { from { opacity: 0; transform: translateY(-6px) scale(0.985); } }
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+
+.reel-pal-kinds { padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.reel-pal-clear { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border: 0; border-radius: 9999px; background: none; color: var(--ink-2); cursor: pointer; }
+.reel-pal-clear:hover { background: var(--hover); color: var(--ink); }
+.reel-pal-cancel { display: none; border: 0; background: none; font: inherit; font-size: 15px; color: var(--coral-ink, var(--coral)); cursor: pointer; padding: 0 4px; height: 44px; }
+.reel-pal-poster.person { width: 28px; height: 28px; aspect-ratio: 1; border-radius: 9999px !important; overflow: hidden; }
+.reel-pal-poster.person img { object-fit: cover; }
+.reel-pal-hit .reel-chip { flex: none; }
+.reel-pal-add { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border: 0; border-radius: 9999px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; background: var(--color-button-primary-bg); color: var(--color-button-primary-text); }
+.reel-pal-add:hover:not(:disabled) { background: var(--color-button-primary-bg-hover); }
+.reel-pal-add:disabled { opacity: 0.6; cursor: default; }
+.reel-pal input:focus-visible, .reel-pal button:focus-visible { outline: 2px solid var(--coral-line); outline-offset: 1px; }
+.reel-pal-box input:focus-visible { outline: none; }
+@media (max-width: 767px) {
+  .reel-pal-backdrop { padding: 0; background: var(--paper); }
+  .reel-pal { width: 100vw; max-width: none; height: 100dvh; max-height: none; border-radius: 0; box-shadow: none; align-self: stretch; padding-top: env(safe-area-inset-top); }
+  .reel-pal-box { height: 56px; }
+  .reel-pal-esc, .reel-pal-enter, .reel-pal-foot { display: none; }
+  .reel-pal-cancel { display: block; }
+  .reel-pal-hit { min-height: 56px; padding: 6px 8px; }
+  .reel-pal-poster { width: 34px; }
+  .reel-pal-poster.person { width: 34px; height: 34px; }
+  .reel-pal-add { height: 36px; padding: 0 14px; font-size: 13.5px; }
+  .reel-pal-list { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+@media (pointer: coarse) { .reel-pal-foot { display: none; } }

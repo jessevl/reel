@@ -1,0 +1,9 @@
+{
+  "movie_results": [],
+  "person_results": [],
+  "tv_results": [
+    {"backdrop_path": "/aVCQ0qaUyYtpWVdhiXcvMIyc2Ld.jpg", "id": 95480, "name": "Slow Horses", "original_name": "Slow Horses", "overview": "Een team...", "poster_path": "/dnpatlJrEPiDSn5fzgzvxtiSnMo.jpg", "media_type": "tv", "adult": false, "original_language": "en", "genre_ids": [80, 18], "popularity": 81.4, "first_air_date": "2022-04-01", "vote_average": 8.1, "vote_count": 1123, "origin_country": ["GB"]}
+  ],
+  "tv_episode_results": [],
+  "tv_season_results": []
+}

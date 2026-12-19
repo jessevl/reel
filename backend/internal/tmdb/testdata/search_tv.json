@@ -1,0 +1,8 @@
+{
+  "page": 1,
+  "results": [
+    {"adult": false, "backdrop_path": "/aVCQ0qaUyYtpWVdhiXcvMIyc2Ld.jpg", "genre_ids": [80, 18], "id": 95480, "origin_country": ["GB"], "original_language": "en", "original_name": "Slow Horses", "overview": "Een team van Britse inlichtingenagenten...", "popularity": 81.4, "poster_path": "/dnpatlJrEPiDSn5fzgzvxtiSnMo.jpg", "first_air_date": "2022-04-01", "name": "Slow Horses", "vote_average": 8.1, "vote_count": 1123}
+  ],
+  "total_pages": 1,
+  "total_results": 1
+}

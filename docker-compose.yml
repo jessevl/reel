@@ -1,0 +1,30 @@
+# Reel with SABnzbd on one media tree. Fill SECRET_KEY (openssl rand -hex 32) and the paths, then:
+#   docker compose up -d   →  http://localhost:3014 (sign in with REEL_ADMIN_EMAIL / REEL_ADMIN_PASSWORD)
+# In Reel: Settings › Services (TMDB key), Settings › Downloads (SABnzbd at http://sabnzbd:8080 and its API key),
+# Settings › Indexers. Under Yard, install Reel from Yard instead: it wires all of this.
+services:
+  reel:
+    image: ghcr.io/jessevl/reel:0.2.11
+    restart: unless-stopped
+    ports:
+      - "3014:3014"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+      REEL_ADMIN_EMAIL: ${REEL_ADMIN_EMAIL:-}
+      REEL_ADMIN_PASSWORD: ${REEL_ADMIN_PASSWORD:-}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+    volumes:
+      - ./reel-config:/config
+      - ${MEDIA_ROOT:-./media-stack}:/data
+  sabnzbd:
+    image: lscr.io/linuxserver/sabnzbd:latest
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+    volumes:
+      - ./sabnzbd-config:/config
+      - ${MEDIA_ROOT:-./media-stack}:/data
+    ports:
+      - "8080:8080"

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+<channel>
+<atom:link href="https://api.indexer-a.example/api?t=tvsearch&amp;tvdbid=372173&amp;season=4&amp;ep=5" rel="self" type="application/rss+xml" />
+<title>api.indexer-a.example</title>
+<description>api.indexer-a.example Feed</description>
+<link>https://api.indexer-a.example/</link>
+<language>en-gb</language>
+<webMaster>info@indexer-a.example (api.indexer-a.example)</webMaster>
+<category></category>
+<image>
+	<url>https://indexer-a.example/covers/logo.png</url>
+	<title>api.indexer-a.example</title>
+	<link>https://api.indexer-a.example/</link>
+	<description>Indexer A</description>
+</image>
+
+<newznab:response offset="0" total="2" />
+<item>
+	<title>Slow.Horses.S04E05.1080p.WEB.H264-SuccessfulCrab</title>
+	<guid isPermaLink="true">https://indexer-a.example/details.php?guid=0c1e8f2b6d9a4e7f81aa2b3c4d5e6f70</guid>
+	<link>https://api.indexer-a.example/api?t=get&amp;id=0c1e8f2b6d9a4e7f81aa2b3c4d5e6f70&amp;apikey=ASECRETKEY123</link>
+	<comments>https://indexer-a.example/details.php?guid=0c1e8f2b6d9a4e7f81aa2b3c4d5e6f70#comments</comments>
+	<pubDate>Wed, 02 Oct 2024 03:14:07 +0000</pubDate>
+	<category>TV &gt; HD</category>
+	<description>Slow.Horses.S04E05.1080p.WEB.H264-SuccessfulCrab</description>
+	<enclosure url="https://api.indexer-a.example/api?t=get&amp;id=0c1e8f2b6d9a4e7f81aa2b3c4d5e6f70&amp;apikey=ASECRETKEY123" length="3197715968" type="application/x-nzb" />
+	<newznab:attr name="category" value="5000" />
+	<newznab:attr name="category" value="5040" />
+	<newznab:attr name="size" value="3197715968" />
+	<newznab:attr name="guid" value="0c1e8f2b6d9a4e7f81aa2b3c4d5e6f70" />
+	<newznab:attr name="files" value="47" />
+	<newznab:attr name="poster" value="SuccessfulCrab@nzb.cave (SuccessfulCrab)" />
+	<newznab:attr name="season" value="S04" />
+	<newznab:attr name="episode" value="E05" />
+	<newznab:attr name="rageid" value="0" />
+	<newznab:attr name="tvdbid" value="372173" />
+	<newznab:attr name="tvmazeid" value="36367" />
+	<newznab:attr name="imdb" value="5875444" />
+	<newznab:attr name="grabs" value="1543" />
+	<newznab:attr name="comments" value="2" />
+	<newznab:attr name="password" value="0" />
+	<newznab:attr name="usenetdate" value="Wed, 02 Oct 2024 03:09:51 +0000" />
+	<newznab:attr name="group" value="alt.binaries.multimedia" />
+</item>
+<item>
+	<title>Slow.Horses.S04E05.720p.HEVC.x265-MeGusta</title>
+	<guid isPermaLink="true">https://indexer-a.example/details.php?guid=9f8e7d6c5b4a39281706f5e4d3c2b1a0</guid>
+	<link>https://api.indexer-a.example/api?t=get&amp;id=9f8e7d6c5b4a39281706f5e4d3c2b1a0&amp;apikey=ASECRETKEY123</link>
+	<comments>https://indexer-a.example/details.php?guid=9f8e7d6c5b4a39281706f5e4d3c2b1a0#comments</comments>
+	<pubDate>Wed, 02 Oct 2024 05:40:33 +0000</pubDate>
+	<category>TV &gt; HD</category>
+	<description>Slow.Horses.S04E05.720p.HEVC.x265-MeGusta</description>
+	<enclosure url="https://api.indexer-a.example/api?t=get&amp;id=9f8e7d6c5b4a39281706f5e4d3c2b1a0&amp;apikey=ASECRETKEY123" length="511705088" type="application/x-nzb" />
+	<newznab:attr name="category" value="5000" />
+	<newznab:attr name="category" value="5040" />
+	<newznab:attr name="files" value="18" />
+	<newznab:attr name="season" value="S04" />
+	<newznab:attr name="episode" value="E05" />
+	<newznab:attr name="tvdbid" value="372173" />
+	<newznab:attr name="imdb" value="5875444" />
+	<newznab:attr name="grabs" value="402" />
+	<newznab:attr name="password" value="2" />
+	<newznab:attr name="usenetdate" value="Wed, 02 Oct 2024 05:31:10 +0000" />
+</item>
+</channel>
+</rss>

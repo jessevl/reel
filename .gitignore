@@ -1,0 +1,57 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Vite cache
+.vite/
+frontend/.npm-cache/
+
+# Database
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Test artefacts
+frontend/test-results/
+frontend/playwright-report/
+frontend/coverage/
+test-results/
+playwright-report/
+coverage/
+
+# Go backend
+backend/reel
+backend/data/
+backend/pb_data/
+
+# Agent and editor state
+.claude/
+__pycache__/
+*.tsbuildinfo

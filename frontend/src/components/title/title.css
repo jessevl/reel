@@ -1,0 +1,293 @@
+/*
+ * @file title.css
+ * @description The title page: hero, about, seasons and episodes, film files, needs-a-match, cast and providers, and
+ * the release panel. Tokens only (Frameer's and reel.css'); coral marks Play, progress, the current episode and the
+ * best release. White on pictures is drawn over a scrim. The panel and menus rise with the lift (12 px and a fade).
+ * Used by: components/title/* (imported by TitleScreen).
+ */
+
+/* Desktop: the page and the release panel side by side in the stage card. */
+.ti-split { flex: 1; min-height: 0; display: flex; position: relative; }
+.ti-main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.ti-page { gap: 30px; }
+.ti-break { word-break: break-all; }
+.ti-quiet { color: var(--ink-2); font-size: 13px; }
+.ti-quiet-text { color: var(--ink-2); font-size: 13.5px; margin: 0; }
+.ti-bad { color: var(--reel-bad); font-size: 13px; margin: 0; }
+.ti-link { color: var(--coral-ink); font-size: 12.5px; text-decoration: none; }
+.ti-link:hover { text-decoration: underline; }
+.ti-page .reel-row-head p { color: var(--ink-2); }
+.ti-page .reel-row-head a { color: var(--coral-ink); text-decoration: none; }
+
+/* Round icon buttons (…, close). */
+.ti-round {
+  width: 32px; height: 32px; flex: none; display: inline-grid; place-items: center; border-radius: 999px;
+  color: var(--ink-2); background: transparent; border: 0; cursor: pointer;
+}
+.ti-round:hover { background: var(--hover); color: var(--ink); }
+
+/* A link drawn as a button (Play). */
+.ti-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 13.5px;
+  font-weight: 560; border: 1px solid var(--line-2); color: var(--ink); background: var(--paper); text-decoration: none;
+}
+.ti-btn.primary { background: var(--color-button-primary-bg); border-color: transparent; color: var(--color-button-primary-text); }
+.ti-btn.primary:hover { background: var(--color-button-primary-bg-hover); }
+
+/* Hero. */
+.ti-hero {
+  position: relative; min-height: 340px; display: flex; align-items: flex-end; overflow: hidden;
+  background: var(--paper-3); color: var(--color-white);
+}
+.ti-hero-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.ti-hero-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1) 65%), linear-gradient(transparent 25%, rgba(0, 0, 0, 0.72));
+}
+.ti-hero-body { position: relative; padding: 28px 26px 24px; display: grid; gap: 10px; max-width: 760px; }
+/* The poster stands in the hero's corner on a wide stage, like a case on a shelf. */
+.ti-hero-poster {
+  position: relative; z-index: 1; flex: none; align-self: flex-end; width: 148px; aspect-ratio: 2 / 3; object-fit: cover; margin: 0 0 24px 26px;
+  border-radius: var(--reel-poster-radius); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.ti-hero-poster + .ti-hero-body { padding-left: 22px; }
+@media (max-width: 900px) { .ti-hero-poster { display: none; } .ti-hero-poster + .ti-hero-body { padding-left: 26px; } }
+.ti-hero-title { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.ti-hero-logo { margin: 0; }
+.ti-hero-logo img { display: block; max-width: min(360px, 70vw); max-height: 110px; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45)); }
+.ti-hero-meta { margin: 0; font-size: 13.5px; opacity: 0.92; font-variant-numeric: tabular-nums; }
+.ti-hero-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ti-hbtn {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; font: inherit;
+  font-size: 13.5px; font-weight: 540; cursor: pointer; text-decoration: none; white-space: nowrap; color: var(--color-white);
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background-color var(--lh-fade, 180ms) ease-out;
+}
+.ti-hbtn:hover { background: rgba(255, 255, 255, 0.26); }
+.ti-hbtn.primary { background: var(--color-button-primary-bg); border-color: transparent; color: var(--color-button-primary-text); font-weight: 600; }
+.ti-hbtn.primary:hover { background: var(--color-button-primary-bg-hover); }
+.ti-hbtn.round { width: 34px; padding: 0; justify-content: center; }
+.ti-hbtn-note { font-weight: 450; opacity: 0.9; }
+
+/* About. */
+.ti-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 28px; align-items: start; }
+.ti-tagline { margin: 0 0 6px; font-style: italic; color: var(--ink-2); font-size: 14px; }
+.ti-overview { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); max-width: 70ch; }
+.ti-facts { margin: 0; display: grid; gap: 8px; font-size: 13px; }
+.ti-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+.ti-facts dt { color: var(--ink-2); }
+.ti-facts dd { margin: 0; color: var(--ink); }
+
+/* Downloads in flight. */
+.ti-grab { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 11px 14px; }
+.ti-grab-what { font-weight: 560; font-size: 13.5px; }
+.ti-grab-name { font-size: 11.5px; color: var(--ink-2); word-break: break-all; margin-top: 2px; }
+.ti-grab-meter { margin-top: 7px; max-width: 360px; }
+.ti-grab-line { color: var(--ink-2); font-size: 12.5px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+/* Seasons: scrolling tabs, the season line, episodes. */
+.ti-seasons { display: grid; gap: 12px; }
+.ti-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 3px; background: var(--paper-3); border-radius: var(--radius-tab, 12px); width: max-content; max-width: 100%; scrollbar-width: none; }
+.ti-tab {
+  flex: none; padding: 5px 13px; border-radius: 9px; font: inherit; font-size: 13px; color: var(--ink-2);
+  background: transparent; border: 0; cursor: pointer; white-space: nowrap;
+}
+.ti-tab:hover { color: var(--ink); }
+.ti-tab.on { background: var(--paper); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-pill, var(--shadow-card)); }
+.ti-season { display: grid; gap: 10px; }
+.ti-season-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ti-season-facts { margin: 0; color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ti-season-acts { display: flex; align-items: center; gap: 6px; }
+.ti-season-overview { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.55; max-width: 80ch; }
+.ti-eps { list-style: none; margin: 0; padding: 0; }
+.ti-ep {
+  display: grid; grid-template-columns: 112px 26px minmax(0, 1fr) auto 32px; gap: 12px; align-items: center;
+  padding: 9px 8px; border-bottom: 1px solid var(--line); border-radius: 10px;
+}
+.ti-ep:last-child { border-bottom-color: transparent; }
+.ti-ep:hover, .ti-ep.menu-open { background: var(--hover); }
+.ti-ep.cur { box-shadow: inset 0 0 0 1px var(--coral-line); background: var(--coral-soft); border-bottom-color: transparent; }
+.ti-ep-still { width: 112px; }
+.ti-ep-still .reel-pic { border-radius: 9px; }
+.ti-ep-play { position: relative; display: block; border-radius: 9px; }
+.ti-ep-playmark {
+  position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 999px;
+  display: grid; place-items: center; color: var(--color-white); background: rgba(20, 18, 17, 0.55);
+  opacity: 0; transition: opacity var(--lh-fade, 180ms) ease-out;
+}
+.ti-ep-play:hover .ti-ep-playmark, .ti-ep-play:focus-visible .ti-ep-playmark, .ti-ep.cur .ti-ep-playmark { opacity: 1; }
+.ti-ep-no { color: var(--ink-2); font-size: 12px; text-align: right; }
+.ti-ep-text { min-width: 0; display: grid; gap: 2px; }
+.ti-ep-name { font-size: 14px; font-weight: 540; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ti-ep-line { color: var(--ink-2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ti-ep-meter { margin: 4px 0 2px; max-width: 280px; }
+.ti-ep-state { display: flex; justify-content: flex-end; }
+.ti-watched { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 560; color: var(--ink-2); background: var(--paper-3); padding: 1px 8px 1px 6px; border-radius: 999px; }
+
+/* Film files. */
+.ti-files { display: grid; gap: 12px; }
+.ti-file { border: 1px solid var(--line); border-radius: var(--radius-list, 18px); padding: 14px 16px; display: grid; gap: 10px; background: var(--paper); }
+.ti-file.empty { background: var(--paper-2); }
+.ti-file-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ti-file-facts { color: var(--ink-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ti-file-text { margin: 0; font-size: 13.5px; color: var(--ink); }
+.ti-file-dl { margin: 0; display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 5px 10px; font-size: 12.5px; }
+.ti-file-dl dt { color: var(--ink-2); }
+.ti-file-dl dd { margin: 0; color: var(--ink); }
+.ti-file-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Needs a match. */
+.ti-match { border: 1px solid var(--line-2); border-radius: var(--radius-list, 18px); padding: 16px 18px; display: grid; gap: 10px; background: var(--reel-warn-soft); }
+.ti-match h2 { margin: 0; font-size: 16px; }
+.ti-match h3 { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.ti-match p { margin: 0; font-size: 13.5px; color: var(--ink); max-width: 72ch; }
+.ti-match-folder { font-size: 12px; padding: 6px 10px; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); width: max-content; max-width: 100%; }
+.ti-match-search { display: flex; gap: 8px; align-items: center; max-width: 520px; }
+.ti-input {
+  flex: 1; min-width: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: var(--paper); color: var(--ink); font: inherit; font-size: 13.5px;
+}
+.ti-input:focus { outline: none; border-color: var(--coral); }
+.ti-candidate { display: grid; gap: 4px; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; min-width: 0; }
+.ti-candidate:disabled { cursor: progress; opacity: 0.7; }
+.ti-candidate-title { font-size: 13px; font-weight: 560; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ti-candidate-sub { font-size: 12px; color: var(--ink-2); }
+
+/* Providers and cast. */
+.ti-providers { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ti-providers li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.ti-providers img { border-radius: 8px; display: block; }
+.reel-shelf.ti-cast { grid-auto-columns: 112px; }
+.ti-cast .reel-pic { border-radius: 12px; }
+.ti-cast-name { font-size: 13px; font-weight: 560; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ti-cast-role { font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Confirm dialog's option. */
+.ti-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--ink); cursor: pointer; }
+.ti-check input { margin-top: 3px; accent-color: var(--coral-strong); width: 16px; height: 16px; flex: none; }
+
+/* Release panel: docked on the right on wide stages, over the page when narrow, a sheet on a phone. */
+.ti-rel {
+  width: 380px; flex: none; display: flex; flex-direction: column; min-height: 0;
+  border-left: 1px solid var(--line); background: var(--paper-2);
+  animation: ti-lift var(--dur-gentle, 320ms) var(--spring, cubic-bezier(0.2, 0.9, 0.25, 1.15)) both;
+}
+@media (max-width: 1180px) {
+  .ti-rel { position: absolute; top: 0; right: 0; bottom: 0; z-index: 25; box-shadow: var(--shadow-float); max-width: 92%; }
+}
+@keyframes ti-lift { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.ti-rel-head { height: var(--bar-height, 56px); flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--line); }
+.ti-rel-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 14.5px; font-weight: 640; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; outline: none; }
+.ti-rel-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ti-rel-sub { margin: 0; padding: 10px 16px; font-size: 12.5px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.ti-rel-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ti-rel-wait { display: grid; place-items: center; padding: 40px 0; }
+.ti-rel-note { margin: 12px 16px; padding: 10px 12px; border-radius: 10px; background: var(--reel-warn-soft); color: var(--ink); font-size: 12.5px; }
+.ti-rel-note.bad { background: var(--reel-bad-soft); color: var(--reel-bad); }
+.ti-rel-note ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); }
+.ti-rel-none { margin: 0; padding: 24px 16px; color: var(--ink-2); font-size: 13.5px; }
+.ti-rel-list { list-style: none; margin: 0; padding: 0; }
+.ti-rel-row { padding: 11px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 5px; }
+.ti-rel-row.best { background: var(--coral-soft); box-shadow: inset 0 0 0 1px var(--coral-line); border-radius: 10px; }
+.ti-rel-name { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink); word-break: break-all; line-height: 1.45; }
+.ti-rel-row.no .ti-rel-name { color: var(--ink-2); }
+.ti-rel-meta { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ti-score { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--paper-3); color: var(--ink); }
+.ti-rel-why { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.ti-rel-why.ok { color: var(--reel-ok); }
+.ti-rel-why.bad { color: var(--reel-bad); }
+/* Held: no size or date yet, decided again at the next indexer check; amber, with a chip, no Grab button. */
+.ti-rel-row.held .ti-rel-name { color: var(--ink-2); }
+.ti-rel-why.warn { color: var(--reel-warn); }
+.ti-rel-held { display: flex; align-items: flex-start; gap: 10px; }
+.ti-rel-held .ti-rel-why { flex: 1; }
+.ti-rel-held .reel-chip { flex: none; margin-top: 1px; }
+.ti-link-btn { padding: 0; border: 0; background: none; cursor: pointer; }
+.ti-rel-acts { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
+.ti-rel-foot { flex: none; display: flex; gap: 8px; padding: 12px 16px calc(12px + var(--safe-bottom, 0px)); border-top: 1px solid var(--line); background: var(--paper-2); }
+
+/* Phone: one column, a shorter hero, the back link over the picture. */
+.ti-phone { position: relative; }
+.ti-back {
+  position: absolute; z-index: 2; top: calc(var(--safe-top, 0px) + 10px); left: 12px; width: 38px; height: 38px;
+  display: grid; place-items: center; border-radius: 999px; color: var(--color-white); background: rgba(20, 18, 17, 0.45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.ti-phone .ti-hero { min-height: 280px; }
+.ti-phone .ti-hero-body { padding: 70px 16px 18px; }
+.ti-phone .ti-hero-title { font-size: 27px; }
+.ti-phone .ti-hero-logo img { max-height: 80px; }
+.ti-phone .ti-hbtn { height: 38px; }
+.ti-phone .ti-hbtn.primary { flex-basis: 100%; justify-content: center; height: 44px; font-size: 15px; }
+.ti-phone .ti-hbtn.search { width: 38px; padding: 0; justify-content: center; }
+.ti-phone .ti-hbtn.search .ti-hbtn-label { display: none; }
+.ti-phone .ti-hero-acts { gap: 8px; }
+.ti-phone .ti-about { grid-template-columns: 1fr; gap: 14px; }
+.ti-phone .ti-ep { grid-template-columns: 84px minmax(0, 1fr) 32px; grid-template-areas: "still text menu" "still state menu"; row-gap: 4px; padding: 10px 4px; }
+.ti-phone .ti-ep-still { grid-area: still; width: 84px; }
+.ti-phone .ti-ep-no { display: none; }
+.ti-phone .ti-ep-text { grid-area: text; }
+.ti-phone .ti-ep-state { grid-area: state; justify-content: flex-start; }
+.ti-phone .ti-ep > .ti-round { grid-area: menu; }
+.ti-phone .ti-ep-playmark { opacity: 1; width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+.ti-rel-body.in-sheet { height: 72dvh; }
+.ti-phone .ti-match-search { max-width: none; }
+@media (max-width: 900px) { .ti-about { grid-template-columns: 1fr; gap: 14px; } }
+
+/* Ratings: a pill per service, its name as a small coloured text mark (no logos). */
+.ti-ratings { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.ti-rating {
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); flex: none;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.ti-rating-mark { height: 21px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; }
+.ti-rating-mark.tmdb { background: var(--reel-mark-tmdb); color: var(--reel-mark-tmdb-ink); }
+.ti-rating-mark.imdb { background: var(--reel-mark-imdb); color: var(--reel-mark-imdb-ink); }
+.ti-rating-mark.rt { background: var(--reel-mark-rt); color: var(--color-white); }
+.ti-rating-mark.mc { background: var(--reel-mark-mc); color: var(--reel-mark-mc-ink); }
+.ti-rating-value { font-size: 14px; font-weight: 680; font-variant-numeric: tabular-nums; }
+.ti-rating-sub { font-size: 11.5px; opacity: 0.8; }
+
+/* The trailer plays over the hero's picture; on a phone its button sits in the hero's corner. */
+.ti-hero.playing { min-height: min(56vw, 520px); }
+.ti-hero .ti-hero-trailer { position: absolute; inset: 0; z-index: 3; }
+.ti-trailer-btn.corner { position: absolute; z-index: 2; top: calc(var(--safe-top, 0px) + 12px); right: 12px; height: 32px; padding: 0 12px; font-size: 12.5px; background: rgba(20, 18, 17, 0.5); }
+
+/* Cast: faces link to person pages. */
+.ti-cast-link { display: block; color: inherit; text-decoration: none; border-radius: 12px; }
+.ti-cast-link:hover .ti-cast-name { text-decoration: underline; }
+.ti-person-link { color: var(--ink); text-decoration: none; }
+.ti-person-link:hover { text-decoration: underline; }
+.ti-seeall { background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--coral-ink); cursor: pointer; }
+.ti-seeall:hover { text-decoration: underline; }
+.ti-allcast { display: grid; gap: 18px; padding-bottom: 8px; }
+.ti-allcast h3 { margin: 0 0 6px; font-size: 12px; font-weight: 650; color: var(--ink-2); letter-spacing: 0.04em; }
+.ti-allcast ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; }
+.ti-allcast-row { display: flex; gap: 10px; align-items: center; padding: 5px; border-radius: 10px; color: inherit; text-decoration: none; }
+.ti-allcast-row:hover { background: var(--hover); }
+.ti-allcast-row .reel-pic { width: 34px; flex: none; border-radius: 8px; }
+.ti-allcast-row > span:last-child { display: grid; min-width: 0; }
+.ti-allcast-name { font-size: 13.5px; font-weight: 560; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ti-allcast-role { font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Trailers and clips. */
+.reel-shelf.ti-videos { grid-auto-columns: 260px; }
+.ti-video { display: grid; gap: 6px; min-width: 0; }
+.ti-video-card, .ti-video-player { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; overflow: hidden; background: var(--paper-3); }
+.ti-video-card { border: 0; padding: 0; cursor: pointer; }
+.ti-video-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s var(--ease-out, ease); }
+.ti-video-card:hover img { transform: scale(1.04); }
+.ti-video-play {
+  position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 999px; display: grid; place-items: center;
+  color: var(--color-white); background: rgba(20, 18, 17, 0.5); border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.ti-video-kind { position: absolute; right: 8px; bottom: 8px; font-size: 11px; font-weight: 600; color: var(--color-white); padding: 1px 7px; border-radius: 6px; background: rgba(0, 0, 0, 0.6); }
+.ti-video-name { font-size: 13px; font-weight: 540; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 768px) { .reel-shelf.ti-videos { grid-auto-columns: 78vw; } }
+
+/* Phone: the ratings scroll sideways in one row. */
+.ti-phone .ti-ratings { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+.ti-phone .ti-ratings::-webkit-scrollbar { display: none; }
+.ti-phone .ti-rating { height: 28px; }

@@ -1,0 +1,87 @@
+{
+  "total_pages": 1,
+  "total_count": 3,
+  "per_page": 60,
+  "page": 1,
+  "data": [
+    {
+      "id": "7120345",
+      "type": "subtitle",
+      "attributes": {
+        "subtitle_id": "7120345",
+        "language": "nl",
+        "download_count": 1532,
+        "new_download_count": 41,
+        "hearing_impaired": false,
+        "hd": true,
+        "fps": 23.976,
+        "votes": 0,
+        "ratings": 0.0,
+        "from_trusted": true,
+        "foreign_parts_only": false,
+        "upload_date": "2022-04-02T09:14:51Z",
+        "file_hashes": [],
+        "ai_translated": false,
+        "nb_cd": 1,
+        "slug": "slow-horses-s01e02",
+        "machine_translated": false,
+        "release": "Slow.Horses.S01E02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb",
+        "comments": "",
+        "legacy_subtitle_id": 9012345,
+        "legacy_uploader_id": 1234,
+        "uploader": {"uploader_id": 98765, "name": "vertaler", "rank": "trusted"},
+        "feature_details": {
+          "feature_id": 1234567,
+          "feature_type": "Episode",
+          "year": 2022,
+          "title": "Work Drinks",
+          "movie_name": "Slow Horses - S01E02  Work Drinks",
+          "imdb_id": 15296542,
+          "tmdb_id": 3528617,
+          "season_number": 1,
+          "episode_number": 2,
+          "parent_imdb_id": 5875444,
+          "parent_title": "Slow Horses",
+          "parent_tmdb_id": 95480,
+          "parent_feature_id": 1112223
+        },
+        "url": "https://www.opensubtitles.com/nl/subtitles/legacy/9012345",
+        "related_links": [],
+        "files": [{"file_id": 8100001, "cd_number": 1, "file_name": "Slow.Horses.S01E02.1080p.ATVP.WEB-DL.DDP5.1.H.264-NTb.nl.srt"}]
+      }
+    },
+    {
+      "id": "7120399",
+      "type": "subtitle",
+      "attributes": {
+        "subtitle_id": "7120399",
+        "language": "nl",
+        "download_count": 9000,
+        "hearing_impaired": true,
+        "foreign_parts_only": false,
+        "upload_date": "2022-04-03T10:00:00.000Z",
+        "ai_translated": false,
+        "machine_translated": true,
+        "release": "Slow.Horses.S01E02.720p.HDTV.x264-ORGANiC",
+        "moviehash_match": false,
+        "files": [{"file_id": 8100002, "cd_number": 1, "file_name": "slow.horses.s01e02.720p.ass"}]
+      }
+    },
+    {
+      "id": "7120400",
+      "type": "subtitle",
+      "attributes": {
+        "subtitle_id": "7120400",
+        "language": "en",
+        "download_count": 22000,
+        "hearing_impaired": false,
+        "foreign_parts_only": false,
+        "upload_date": "2022-04-01T20:00:00Z",
+        "ai_translated": false,
+        "machine_translated": false,
+        "release": "Slow.Horses.S01E02.WEBRip.x264-ION10",
+        "files": []
+      }
+    }
+  ]
+}

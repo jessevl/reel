@@ -1,0 +1,10 @@
+{
+  "page": 1,
+  "results": [
+    {"backdrop_path": "/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg", "id": 693134, "title": "Dune: Part Two", "original_title": "Dune: Part Two", "overview": "", "poster_path": "/czembW0Rk1Ke7lCJGahbOhdCuhV.jpg", "media_type": "movie", "adult": false, "original_language": "en", "genre_ids": [878, 12], "popularity": 183.4, "release_date": "2024-02-27", "video": false, "vote_average": 8.2, "vote_count": 6200},
+    {"backdrop_path": "/aVCQ0qaUyYtpWVdhiXcvMIyc2Ld.jpg", "id": 95480, "name": "Slow Horses", "original_name": "Slow Horses", "overview": "Een team...", "poster_path": "/dnpatlJrEPiDSn5fzgzvxtiSnMo.jpg", "media_type": "tv", "adult": false, "original_language": "en", "genre_ids": [80, 18], "popularity": 81.4, "first_air_date": "2022-04-01", "vote_average": 8.1, "vote_count": 1123, "origin_country": ["GB"]},
+    {"id": 64, "name": "Gary Oldman", "original_name": "Gary Oldman", "media_type": "person", "adult": false, "popularity": 30.1, "gender": 2, "known_for_department": "Acting", "profile_path": "/2v9FVVBUrrkW2m3QOcYkuhq9A6o.jpg", "known_for": []}
+  ],
+  "total_pages": 500,
+  "total_results": 10000
+}

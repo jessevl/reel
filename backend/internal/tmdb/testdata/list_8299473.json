@@ -1,0 +1,17 @@
+{
+  "created_by": "reel-tester",
+  "description": "Kijken met kerst",
+  "favorite_count": 0,
+  "id": 8299473,
+  "iso_639_1": "nl",
+  "item_count": 2,
+  "items": [
+    {"backdrop_path": null, "id": 771, "title": "Home Alone", "original_title": "Home Alone", "overview": "", "poster_path": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg", "media_type": "movie", "adult": false, "original_language": "en", "genre_ids": [35, 10751], "popularity": 40.0, "release_date": "1990-11-16", "video": false, "vote_average": 7.4, "vote_count": 11000},
+    {"backdrop_path": null, "id": 95480, "name": "Slow Horses", "original_name": "Slow Horses", "overview": "", "poster_path": "/dnpatlJrEPiDSn5fzgzvxtiSnMo.jpg", "media_type": "tv", "adult": false, "original_language": "en", "genre_ids": [80], "popularity": 81.4, "first_air_date": "2022-04-01", "vote_average": 8.1, "vote_count": 1123}
+  ],
+  "name": "Kerst",
+  "page": 1,
+  "poster_path": null,
+  "total_pages": 1,
+  "total_results": 2
+}

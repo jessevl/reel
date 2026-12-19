@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/">
+<channel>
+<title>Indexer C</title>
+<description>Indexer C Feed</description>
+<link>https://indexer-c.example/</link>
+<newznab:response offset="0" total="2"/>
+<item>
+<title>Le.Fabuleux.Destin.d.Amélie.Poulain.2001.FRENCH.1080p.BluRay.x264-HDMaNiAcS</title>
+<guid isPermaLink="false">a1b2c3d4e5f60718293a4b5c6d7e8f90</guid>
+<link>https://indexer-c.example/getnzb/a1b2c3d4e5f60718293a4b5c6d7e8f90.nzb&amp;i=7755&amp;r=PLANETKEY789</link>
+<comments>https://indexer-c.example/details/a1b2c3d4e5f60718293a4b5c6d7e8f90#comments</comments>
+<pubDate>Tue, 12 Nov 2024 09:15:00 GMT</pubDate>
+<enclosure url="https://indexer-c.example/getnzb/a1b2c3d4e5f60718293a4b5c6d7e8f90.nzb&amp;i=7755&amp;r=PLANETKEY789" length="9663676416" type="application/x-nzb"/>
+<newznab:attr name="category" value="2000"/>
+<newznab:attr name="category" value="2010"/>
+<newznab:attr name="size" value="9663676416"/>
+<newznab:attr name="imdbid" value="tt0211915"/>
+<newznab:attr name="grabs" value="17"/>
+</item>
+<item>
+<title>The.Daily.Show.2024.11.12.Jon.Stewart.720p.WEB.h264-EDITH</title>
+<guid isPermaLink="false">0f0e0d0c0b0a09080706050403020100</guid>
+<link>https://indexer-c.example/getnzb/0f0e0d0c0b0a09080706050403020100.nzb&amp;i=7755&amp;r=PLANETKEY789</link>
+<pubDate>Wed, 13 Nov 2024 04:02:19 -0500</pubDate>
+<enclosure url="https://indexer-c.example/getnzb/0f0e0d0c0b0a09080706050403020100.nzb&amp;i=7755&amp;r=PLANETKEY789" length="1288490188" type="application/x-nzb"/>
+<newznab:attr name="category" value="5040"/>
+<newznab:attr name="season" value="2024"/>
+<newznab:attr name="episode" value="11/12"/>
+<newznab:attr name="tvdbid" value="71256"/>
+</item>
+</channel>
+</rss>

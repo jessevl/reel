@@ -1,0 +1,48 @@
+{
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 800,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "24000/1001",
+            "avg_frame_rate": "0/0",
+            "disposition": {"default": 1, "forced": 0},
+            "tags": {"BPS-eng": "10234567"}
+        },
+        {
+            "index": 1,
+            "codec_name": "dts",
+            "profile": "DTS-HD MA",
+            "codec_type": "audio",
+            "channels": 6,
+            "channel_layout": "5.1(side)",
+            "disposition": {"default": 1, "forced": 0, "comment": 0},
+            "tags": {"language": "jpn"}
+        },
+        {
+            "index": 2,
+            "codec_name": "ass",
+            "codec_type": "subtitle",
+            "disposition": {"default": 1, "forced": 0, "hearing_impaired": 0},
+            "tags": {"LANGUAGE": "eng", "title": "Full Subs"}
+        },
+        {
+            "index": 3,
+            "codec_name": "ttf",
+            "codec_type": "attachment",
+            "tags": {"filename": "Roboto.ttf", "mimetype": "font/ttf"}
+        }
+    ],
+    "chapters": [],
+    "format": {
+        "filename": "/media/films/Perfect Blue (1997)/Perfect Blue (1997) [Bluray-1080p].mkv",
+        "format_name": "matroska,webm",
+        "duration": "4874.200000",
+        "size": "8123456789",
+        "bit_rate": "13332940"
+    }
+}

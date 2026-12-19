@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
+<nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
+ <head>
+  <meta type="title">Slow.Horses.S04E05.1080p.WEB.H264-SuccessfulCrab</meta>
+  <meta type="category">TV > HD</meta>
+ </head>
+ <file poster="SuccessfulCrab &lt;crab@nzb.cave&gt;" date="1727838591" subject="[1/47] - &quot;slow.horses.s04e05.1080p.web.h264-successfulcrab.par2&quot; yEnc (1/1)">
+  <groups>
+   <group>alt.binaries.multimedia</group>
+  </groups>
+  <segments>
+   <segment bytes="21482" number="1">a1b2c3d4e5f6@nzb.cave</segment>
+  </segments>
+ </file>
+</nzb>

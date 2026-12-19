@@ -1,0 +1,119 @@
+/*
+ * @file logs.css
+ * @description Settings › Logs and schedules: the tools row (level, area, words, Live, Download), the log as a card of
+ * lines that open to their details, and the jobs as a card of rows (job, how often, last run, next, Run now). Phone:
+ * lines and jobs stack, the tools wrap. Tokens only: levels use Reel's state tokens, coral marks Live's opposite
+ * (running jobs, progress) and links.
+ * Used by: LogsScreen, LogsView, SchedulesView.
+ */
+.lg-root { box-sizing: border-box; padding: 18px 22px 32px; }
+.lg-view { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lg-phone-tabs { margin-bottom: 14px; }
+
+/* ---------- tools ---------- */
+.lg-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lg-tools [role='radiogroup'] button { white-space: nowrap; }
+.lg-fixed { display: inline-block; padding: 0 2px; font-size: 12.5px; color: var(--ink-2); }
+.lg-select { position: relative; display: inline-flex; align-items: center; color: var(--ink-2); }
+.lg-select select {
+  appearance: none; height: 34px; padding: 0 30px 0 13px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
+}
+.lg-select svg { position: absolute; right: 11px; pointer-events: none; }
+.lg-search {
+  flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: var(--paper-2); color: var(--ink-3);
+}
+.lg-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 13px; color: var(--ink); }
+.lg-search input::placeholder { color: var(--ink-3); }
+.lg-search:focus-within { box-shadow: 0 0 0 2px var(--coral-line); }
+.lg-live {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px;
+  border-radius: 999px; font-size: 12.5px; font-weight: 560; color: var(--ink-2); white-space: nowrap;
+}
+.lg-live:hover { background: var(--hover); }
+.lg-live .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--ink-3); }
+.lg-live[data-on] { color: var(--reel-ok); }
+.lg-live[data-on] .dot { background: var(--reel-ok); box-shadow: 0 0 0 4px var(--reel-ok-soft); }
+.lg-live:focus-visible, .lg-select select:focus-visible { outline: 2px solid var(--coral-line); outline-offset: 2px; }
+
+/* ---------- tables ---------- */
+.lg-table { border: 1px solid var(--line); border-radius: var(--radius-list, 18px); background: var(--paper); overflow: hidden; }
+.lg-table ul { margin: 0; padding: 0; list-style: none; }
+.lg-cols {
+  display: grid; grid-template-columns: 76px 80px 96px minmax(0, 1fr) 20px; gap: 12px; padding: 8px 16px; background: var(--paper-2);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);
+}
+
+/* A log line. */
+.lg-line { border-top: 1px solid var(--line); }
+.lg-line[data-open] { background: var(--paper-2); }
+.lg-line-head {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 76px 80px 96px minmax(0, 1fr) 20px;
+  gap: 12px; align-items: baseline; padding: 8px 16px;
+}
+.lg-line-head:hover { background: var(--hover); }
+.lg-line-head:focus-visible { outline: 2px solid var(--coral-line); outline-offset: -2px; }
+.lg-time { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.lg-level { justify-self: start; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: var(--ink-2); background: var(--paper-3); }
+.lg-level[data-level='warn'] { color: var(--reel-warn); background: var(--reel-warn-soft); }
+.lg-level[data-level='error'] { color: var(--reel-bad); background: var(--reel-bad-soft); }
+.lg-area { font-size: 12.5px; color: var(--ink-2); }
+.lg-msg { font-size: 13px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+.lg-chev { color: var(--ink-3); align-self: center; }
+.lg-details {
+  margin: 0 16px 12px 284px; padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.7; color: var(--ink-2);
+}
+.lg-details dl { margin: 0; }
+.lg-details dl > div { display: grid; grid-template-columns: minmax(70px, max-content) minmax(0, 1fr); gap: 14px; }
+.lg-details dt { color: var(--ink-3); }
+.lg-details dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.lg-nodetails { margin: 0; }
+.lg-copy { all: unset; cursor: pointer; margin-top: 4px; color: var(--coral-ink); font-family: var(--font-sans); font-size: 12px; font-weight: 560; }
+.lg-copy:hover { text-decoration: underline; }
+.lg-copy:focus-visible { outline: 2px solid var(--coral-line); outline-offset: 2px; border-radius: 4px; }
+.lg-older { display: flex; justify-content: center; }
+.lg-foot { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+/* A job. */
+.lg-job-cols, .lg-job { grid-template-columns: minmax(0, 1fr) 190px 200px 110px 104px; }
+.lg-job { display: grid; gap: 16px; align-items: center; padding: 13px 16px; border-top: 1px solid var(--line); }
+.lg-job-name { font-size: 14px; font-weight: 580; color: var(--ink); }
+.lg-job-what p { margin: 1px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.lg-job-progress { display: flex; align-items: center; gap: 10px; margin-top: 7px; font-size: 12px; color: var(--ink-2); }
+.lg-job-progress .reel-st-meter { flex: 1; max-width: 260px; height: 4px; }
+.lg-job-every .reel-st-select { width: 100%; max-width: none; }
+.lg-job-every .reel-st-select:disabled { opacity: 1; color: var(--ink-2); background: var(--paper-2); }
+.lg-job-last, .lg-job-next { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }
+.lg-job-last[data-failed], .lg-job-next[data-late] { color: var(--reel-warn); }
+.lg-job-label { display: none; }
+.lg-job-act { justify-self: end; }
+.lg-running { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 560; color: var(--coral-ink); background: var(--coral-soft); white-space: nowrap; }
+.lg-running .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+
+@media (max-width: 1100px) {
+  .lg-job-cols, .lg-job { grid-template-columns: minmax(0, 1fr) 170px 160px 90px 96px; gap: 12px; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  .lg-root { padding: 4px 16px 28px; }
+  .lg-tools > [role='radiogroup'] { width: 100%; }
+  .lg-tools > [role='radiogroup'] > * { flex: 1; }
+  .lg-search { flex-basis: 100%; order: 3; }
+  .lg-cols { display: none; }
+  .lg-line-head { grid-template-columns: auto auto minmax(0, 1fr) 16px; row-gap: 4px; padding: 10px 14px; }
+  .lg-msg { grid-column: 1 / -1; grid-row: 2; }
+  .lg-chev { grid-column: 4; grid-row: 1; justify-self: end; }
+  .lg-details { margin: 0 14px 12px; }
+  .lg-job { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px; }
+  .lg-job-what { grid-column: 1 / -1; }
+  .lg-job-every { grid-column: 1 / -1; }
+  .lg-job-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .lg-job-last { grid-column: 1; }
+  .lg-job-next { grid-column: 2; text-align: right; }
+  .lg-job-act { grid-column: 1 / -1; justify-self: stretch; }
+  .lg-job-act .reel-st-btn { width: 100%; }
+  .lg-job-act .lg-running { justify-content: center; width: 100%; box-sizing: border-box; padding: 8px; }
+}

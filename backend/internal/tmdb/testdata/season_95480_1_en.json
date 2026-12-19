@@ -1,0 +1,15 @@
+{
+  "_id": "5d7f6e9e1c635b0011c4c2b2",
+  "air_date": "2022-04-01",
+  "episodes": [
+    {"air_date": "2022-04-01", "episode_number": 1, "episode_type": "standard", "id": 2049681, "name": "Failure's Contagious", "overview": "River Cartwright botches a training exercise.", "runtime": 46, "season_number": 1, "show_id": 95480, "still_path": "/l0g3mW1u0MsBxvPKUBk1WJGRVhk.jpg", "vote_average": 7.5, "vote_count": 12},
+    {"air_date": "2022-04-01", "episode_number": 2, "episode_type": "standard", "id": 3528617, "name": "Work Drinks", "overview": "The slow horses look into a kidnapping.", "runtime": 44, "season_number": 1, "show_id": 95480, "still_path": "/pK8aJxFbTkWvK1V5vP8xkEu2r5q.jpg", "vote_average": 7.6, "vote_count": 10},
+    {"air_date": "2022-04-08", "episode_number": 3, "episode_type": "standard", "id": 3528618, "name": "Episode 3", "overview": "", "runtime": 47, "season_number": 1, "show_id": 95480, "still_path": null, "vote_average": 7.8, "vote_count": 9}
+  ],
+  "name": "Season 1",
+  "overview": "Disgraced MI5 agents work in Slough House.",
+  "id": 149512,
+  "poster_path": "/wM3sKgEhEDN7RbH3G0q4tMyuZbE.jpg",
+  "season_number": 1,
+  "vote_average": 7.6
+}

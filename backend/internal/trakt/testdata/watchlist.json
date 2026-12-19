@@ -1,0 +1,6 @@
+[
+  {"rank": 1, "id": 9001, "listed_at": "2026-11-01T09:00:00.000Z", "notes": null, "type": "movie",
+   "movie": {"title": "Oppenheimer", "year": 2023, "ids": {"trakt": 785734, "slug": "oppenheimer-2023", "imdb": "tt15398776", "tmdb": 872585}}},
+  {"rank": 2, "id": 9002, "listed_at": "2026-11-02T09:00:00.000Z", "notes": null, "type": "show",
+   "show": {"title": "De Luizenmoeder", "year": 2018, "ids": {"trakt": 133920, "slug": "de-luizenmoeder", "tvdb": 347320, "imdb": "tt8095410", "tmdb": 80085}}}
+]

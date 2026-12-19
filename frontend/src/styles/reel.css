@@ -1,0 +1,215 @@
+/**
+ * Reel's tokens and shared surfaces, on top of Frameer's (tokens.css). Coral marks actions, progress and the current
+ * item; the state colours below are for library states only (available, wanted, failed).
+ */
+:root {
+  --reel-ok: #2f7d4f;
+  --reel-ok-soft: rgba(47, 125, 79, 0.1);
+  --reel-warn: #8f5a0b;
+  --reel-warn-soft: rgba(200, 140, 30, 0.14);
+  --reel-bad: #b23a2c;
+  --reel-bad-soft: rgba(178, 58, 44, 0.09);
+  --reel-poster-radius: var(--radius-thumb, 13px);
+  --reel-scrim: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.62));
+  --safe-top: env(safe-area-inset-top, 0px);
+  /* Motion: four durations and one curve for every transition in Reel (adapted from HolyArrs, AGPL-3.0). */
+  --dur-press: 90ms;
+  --dur-quick: 150ms;
+  --dur-gentle: 240ms;
+  --dur-slow: 360ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --reel-toast-bg: #1c1b1a;
+  --reel-toast-bad: #5a1d16;
+  --reel-toast-action: #f39a8a;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* The rating services' own colours, for their small text marks on the title page (no logos). */
+  --reel-mark-tmdb: #90cea1;
+  --reel-mark-tmdb-ink: #0d253f;
+  --reel-mark-imdb: #f5c518;
+  --reel-mark-imdb-ink: #121212;
+  --reel-mark-rt: #fa320a;
+  --reel-mark-mc: #ffcc34;
+  --reel-mark-mc-ink: #121212;
+}
+html.dark {
+  --reel-ok: #6cc795;
+  --reel-ok-soft: rgba(108, 199, 149, 0.13);
+  --reel-warn: #e3ae55;
+  --reel-warn-soft: rgba(227, 174, 85, 0.14);
+  --reel-bad: #f08877;
+  --reel-bad-soft: rgba(240, 136, 119, 0.13);
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); }
+
+.reel-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.reel-page { --page-x: 22px; padding: 18px var(--page-x) 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-content: start; }
+/* A grid item keeps its content's width by default; a shelf inside must scroll by itself, never widen the page. */
+.reel-page > * { min-width: 0; }
+
+/* The phone: the floating tab bar covers the foot of the page. */
+.reel-phone .reel-scroll { padding-bottom: calc(96px + var(--safe-bottom)); }
+@media (max-width: 768px) { .reel-page { --page-x: 16px; padding: 8px var(--page-x) 24px; gap: 24px; } }
+
+/* Rows of posters and wide cards. */
+.reel-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.reel-row-head h2 { font-size: 15px; font-weight: 620; margin: 0; }
+.reel-row-head p, .reel-row-head a { font-size: 12.5px; color: var(--ink-2); margin: 0; }
+.reel-shelf-wrap { position: relative; margin-inline: calc(-1 * var(--page-x, 22px)); }
+.reel-shelf-scroll {
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-x, 22px); scrollbar-width: none;
+  /* Where more is waiting, the row fades out under the card's edge. */
+  --fade-l: 0px; --fade-r: 0px;
+  mask-image: linear-gradient(90deg, transparent 0, black var(--fade-l), black calc(100% - var(--fade-r)), transparent 100%);
+}
+.reel-shelf-scroll::-webkit-scrollbar { display: none; }
+.reel-shelf-wrap[data-left] .reel-shelf-scroll { --fade-l: var(--page-x, 22px); }
+.reel-shelf-wrap[data-right] .reel-shelf-scroll { --fade-r: calc(var(--page-x, 22px) + 18px); }
+.reel-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: 148px; gap: 14px; width: max-content; margin: 0; padding: 4px var(--page-x, 22px) 8px; list-style: none; }
+.reel-shelf.wide { grid-auto-columns: 300px; gap: 16px; }
+.reel-shelf.small { grid-auto-columns: 104px; gap: 12px; }
+.reel-shelf > * { scroll-snap-align: start; min-width: 0; }
+.reel-shelf-arrow {
+  position: absolute; top: calc(50% - 30px); z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-float);
+  opacity: 0; transform: scale(0.9); transition: opacity var(--dur-quick) var(--ease-out), transform var(--dur-quick) var(--ease-out), background var(--dur-quick) ease; cursor: pointer;
+}
+.reel-shelf-arrow.left { left: 8px; }
+.reel-shelf-arrow.right { right: 8px; }
+.reel-shelf-arrow:hover { background: var(--paper-2); }
+.reel-shelf-arrow:disabled { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .reel-shelf-wrap:hover .reel-shelf-arrow, .reel-shelf-wrap:focus-within .reel-shelf-arrow { opacity: 1; transform: none; }
+}
+.reel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 16px 12px; }
+@media (max-width: 768px) { .reel-shelf { grid-auto-columns: 118px; gap: 12px; } .reel-shelf.wide { grid-auto-columns: 78vw; } .reel-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } }
+
+.reel-pic { position: relative; overflow: hidden; background: var(--paper-3); border-radius: var(--reel-poster-radius); }
+.reel-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel-pic.poster { aspect-ratio: 2 / 3; }
+.reel-pic.wide { aspect-ratio: 16 / 9; }
+.reel-pic .reel-pic-fallback { position: absolute; inset: 0; display: grid; place-items: end start; padding: 10px; font-weight: 650; font-size: 13px; color: var(--ink-2); line-height: 1.2; }
+.reel-pic-meter { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, 0.3); }
+.reel-pic-meter > i { display: block; height: 100%; background: var(--coral); }
+
+/* State chips. */
+.reel-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 560; line-height: 1.5; padding: 1px 8px; border-radius: 999px; white-space: nowrap; width: max-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.reel-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.reel-chip.plain::before { display: none; }
+.reel-chip[data-state="available"] { color: var(--reel-ok); background: var(--reel-ok-soft); }
+.reel-chip[data-state="wanted"] { color: var(--reel-warn); background: var(--reel-warn-soft); }
+.reel-chip[data-state="failed"] { color: var(--reel-bad); background: var(--reel-bad-soft); }
+.reel-chip[data-state="downloading"], .reel-chip[data-state="importing"], .reel-chip[data-state="queued"] { color: var(--coral-ink, #b84733); background: var(--coral-soft, rgba(232, 112, 95, 0.1)); }
+.reel-chip[data-state="airs"], .reel-chip[data-state="skipped"], .reel-chip[data-state="muted"] { color: var(--ink-2); background: var(--paper-3); }
+.reel-pic .reel-chip { position: absolute; top: 7px; left: 7px; background: rgba(20, 18, 17, 0.66); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.reel-pic .reel-chip[data-state="available"]::before { background: #7edba6; }
+.reel-pic .reel-chip[data-state="wanted"]::before { background: #f2c46d; }
+.reel-pic .reel-chip[data-state="failed"]::before { background: #f08877; }
+.reel-pic .reel-chip[data-state="downloading"]::before, .reel-pic .reel-chip[data-state="importing"]::before, .reel-pic .reel-chip[data-state="queued"]::before { background: var(--coral); }
+
+/* A plain list in a card. */
+.reel-list { border: 1px solid var(--line); border-radius: var(--radius-list, 18px); overflow: hidden; background: var(--paper); }
+.reel-list > * + * { border-top: 1px solid var(--line); }
+.reel-meter { height: 4px; border-radius: 4px; background: var(--paper-3); overflow: hidden; }
+.reel-meter > i { display: block; height: 100%; background: var(--coral); border-radius: 4px; transition: width var(--dur-slow) var(--ease-out); }
+
+.reel-empty { display: grid; place-items: center; text-align: center; gap: 8px; padding: 48px 20px; color: var(--ink-2); }
+.reel-empty h2 { font-size: 17px; color: var(--ink); margin: 0; }
+.reel-muted { color: var(--ink-2); }
+.reel-faint { color: var(--ink-3); }
+.reel-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* A paragraph cut to a few lines, with More. */
+.reel-clamp { display: grid; justify-items: start; gap: 4px; }
+.reel-clamp-more { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--coral-ink); cursor: pointer; }
+.reel-clamp-more:hover { text-decoration: underline; }
+
+/* Pictures fade in when they arrive; a linked picture lifts a little under the pointer and gives when pressed. */
+.reel-pic img { opacity: 0; transition: opacity var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out); }
+.reel-pic img[data-loaded] { opacity: 1; }
+.reel-pic .reel-pic-fallback { background: linear-gradient(160deg, var(--paper-3), color-mix(in srgb, var(--paper-3) 70%, var(--line-2))); }
+a > .reel-pic, button > .reel-pic, a .reel-pic { transition: transform var(--dur-gentle) var(--ease-out), box-shadow var(--dur-gentle) ease; }
+@media (hover: hover) {
+  a:hover > .reel-pic, button:hover > .reel-pic, a:hover > div > .reel-pic { transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(var(--clay-shade, 40, 30, 20), 0.55); }
+  a:hover > .reel-pic img, button:hover > .reel-pic img { transform: scale(1.035); }
+}
+a:active > .reel-pic, button:active > .reel-pic { transform: scale(0.98); transition-duration: var(--dur-press); }
+
+/* A row of filter chips: wraps on a wide stage; on a phone one row that scrolls to the page's edges and fades there. */
+.reel-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 768px) {
+  .reel-chips {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--page-x, 16px)); padding: 2px var(--page-x, 16px) 4px;
+    scroll-padding-inline: var(--page-x, 16px);
+    mask-image: linear-gradient(90deg, transparent 0, black var(--page-x, 16px), black calc(100% - var(--page-x, 16px)), transparent 100%);
+  }
+  .reel-chips::-webkit-scrollbar { display: none; }
+  .reel-chips > * { flex: none; }
+}
+.reel-searchbox::-webkit-search-cancel-button { appearance: none; -webkit-appearance: none; display: none; }
+
+/* A page arrives with a short rise, so moving between sections feels like turning to it rather than a cut. */
+@keyframes reel-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.reel-scroll > .reel-page, .reel-scroll > .ti-hero, .tn-hero { animation: reel-arrive var(--dur-gentle) var(--ease-out) both; }
+.tn-hero { animation-duration: var(--dur-slow); }
+
+/* Toasts. */
+.reel-toast { display: flex; max-width: 92vw; align-items: center; gap: 12px; border-radius: 9999px; padding: 8px 12px 8px 16px; font-size: 13.5px; color: var(--color-white); background: var(--reel-toast-bg); box-shadow: var(--shadow-float); animation: reel-toast-in var(--dur-gentle) var(--ease-out) both; }
+.reel-toast.error { background: var(--reel-toast-bad); }
+.reel-toast-count { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 9999px; background: rgba(255, 255, 255, 0.18); font-variant-numeric: tabular-nums; }
+.reel-toast-action { font-weight: 650; color: var(--reel-toast-action); }
+.reel-toast-ring { flex: none; transform: rotate(-90deg); }
+.reel-toast-ring circle { fill: none; stroke-width: 2; }
+.reel-toast-ring .track { stroke: rgba(255, 255, 255, 0.22); }
+.reel-toast-ring .left { stroke: var(--color-white); stroke-dasharray: 44; stroke-dashoffset: 0; animation: reel-toast-time linear forwards; }
+@keyframes reel-toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes reel-toast-time { to { stroke-dashoffset: 44; } }
+
+/* The Activity button in the rail: a progress ring and a count. */
+.reel-railmark { position: relative; display: inline-flex; }
+.reel-railmark-ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; transform: rotate(-90deg); }
+.reel-railmark-ring circle { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.reel-railmark-ring .track { stroke: var(--line-2); }
+.reel-railmark-ring .done { stroke: var(--coral); transition: stroke-dasharray var(--dur-slow) var(--ease-out); }
+.reel-railmark-count { position: absolute; top: -2px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 9999px; border: 2px solid var(--canvas); background: var(--coral-strong); color: var(--color-white); font-size: 10px; font-weight: 700; line-height: 13px; text-align: center; pointer-events: none; }
+
+/* Loading: a skeleton of what is coming, after a short wait. */
+.reel-loading { display: grid; gap: 14px; animation: reel-fade-in var(--dur-gentle) ease both; }
+.reel-loading-text { margin: 0; padding: 48px 20px; text-align: center; font-size: 14px; color: var(--ink-2); }
+.reel-loading-slow { margin: 0; text-align: center; font-size: 13px; color: var(--ink-2); }
+.reel-sk { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--paper-3) 0%, var(--hover) 45%, var(--paper-3) 90%); background-size: 300% 100%; animation: reel-shimmer 1.6s ease-in-out infinite; }
+.reel-sk.pic { aspect-ratio: 2 / 3; border-radius: var(--reel-poster-radius); }
+.reel-sk.line { height: 10px; width: 80%; margin-top: 8px; border-radius: 5px; }
+.reel-sk.line.short { width: 52%; margin-top: 6px; }
+.reel-sk.head { height: 14px; width: 160px; margin-bottom: 12px; border-radius: 6px; }
+.reel-sk.thumb { width: 40px; height: 60px; flex: none; border-radius: 7px; }
+.reel-sk-poster { min-width: 0; }
+.reel-sk-shelves { display: grid; gap: 30px; }
+.reel-sk-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: 148px; gap: 14px; overflow: hidden; }
+.reel-sk-rows { display: grid; border: 1px solid var(--line); border-radius: var(--radius-list, 18px); overflow: hidden; }
+.reel-sk-row { display: flex; gap: 12px; align-items: center; padding: 10px 14px; }
+.reel-sk-row + .reel-sk-row { border-top: 1px solid var(--line); }
+.reel-sk-row span { flex: 1; }
+@media (max-width: 768px) { .reel-sk-shelf { grid-auto-columns: 118px; } }
+@keyframes reel-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes reel-fade-in { from { opacity: 0; } }
+.reel-shelf-scroll.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.reel-shelf-scroll.dragging * { pointer-events: none; }
+.reel-railmark-dot { position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 9999px; background: var(--coral-strong); box-shadow: 0 0 0 2px var(--canvas); pointer-events: none; }
+
+
+/* A trailer playing in place (only after a press): the embed fills its box; Close and Full screen sit in the corner. */
+.reel-trailer { position: relative; background: #000; overflow: hidden; }
+.reel-trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.reel-trailer-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; z-index: 1; }
+.reel-trailer-btn {
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--color-white); background: rgba(20, 18, 17, 0.6); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.reel-trailer-btn:hover { background: rgba(20, 18, 17, 0.8); }
+/* A segmented control wider than a phone scrolls inside its row (Activity's five segments). */
+.reel-seg-scroll > * { flex: none; }

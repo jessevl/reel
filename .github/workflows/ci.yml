@@ -1,0 +1,131 @@
+name: CI
+
+# Pull requests run this directly; a release (release.yml) calls it first and publishes only when it passes. A push to
+# main runs only the quick check.yml. On a pull request the `changes` job reads the files it touches and each job runs
+# only when its part changed; a release's call or a run by hand skips `changes` and runs every check (the release's
+# call leaves out the Docker build, which the release does itself right after).
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+    inputs:
+      release:
+        description: Called by release.yml, which builds the image itself
+        type: boolean
+        default: false
+  workflow_dispatch:
+
+# A newer push to the same pull request cancels the older run; a release's call and a manual run are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Pull requests only: what to check, from the files the pull request changes. Docs-only changes run nothing heavy; a
+  # change under .github/workflows runs everything. Skipped jobs report as skipped, which counts as passed for a
+  # required check.
+  changes:
+    name: Changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.scope.outputs.backend }}
+      frontend: ${{ steps.scope.outputs.frontend }}
+      docker: ${{ steps.scope.outputs.docker }}
+      workflows: ${{ steps.scope.outputs.workflows }}
+    steps:
+      # The full history, only for a pull request: the diff needs the merge base. No submodules: this job runs no Go
+      # and builds nothing, and a moved pointer shows up as a changed path.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - id: scope
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          backend=false; frontend=false; docker=false; workflows=false
+          files=$(git diff --name-only "origin/$BASE_REF...HEAD")
+          echo "$files"
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            case "$f" in
+              .github/workflows/*) workflows=true ;;
+              backend/go.mod|backend/go.sum) backend=true; docker=true ;;
+              backend/*) backend=true ;;
+              frontend/package.json|frontend/package-lock.json|frontend/.npmrc) frontend=true; docker=true ;;
+              frontend/src/frameer) backend=true; frontend=true; docker=true ;; # Frameer: the UI and the Go kit (backend/go.mod replace)
+              frontend/*) frontend=true ;;
+              *.md|docs/*|LICENSE|.gitignore|.github/ISSUE_TEMPLATE/*) ;;
+              package.json|package-lock.json|.npmrc) frontend=true; docker=true ;;
+              Dockerfile|.dockerignore|deploy/*|scripts/container-entrypoint.sh) docker=true ;;
+              *) backend=true; frontend=true ;; # Makefile, scripts and anything not known
+            esac
+          done <<< "$files"
+          if [ "$workflows" = true ]; then backend=true; frontend=true; docker=true; fi
+          {
+            echo "backend=$backend"
+            echo "frontend=$frontend"
+            echo "docker=$docker"
+            echo "workflows=$workflows"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  # `make check` split in two parallel jobs (the Makefile's check-* targets).
+  # ── Frontend: typecheck, lint, knip, Vitest, build ────────────────────
+  frontend:
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || needs.changes.outputs.frontend == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: cd frontend && npm ci
+      - run: make check-frontend
+
+  # ── Backend: gofmt, go vet, staticcheck U1000, go test ───────────────────────
+  # The Frameer submodule holds the Go kit that backend/go.mod replaces github.com/jessevl/frameer/go with.
+  backend:
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || needs.changes.outputs.backend == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - run: make check-backend
+
+  # ── Docker build check (not in a release's call: the release builds the image) ──
+  docker-check:
+    needs: [changes, frontend, backend]
+    # Skipped checks do not hold the build back; a failed one does.
+    if: ${{ !cancelled() && !failure() && ((needs.changes.result == 'skipped' && !inputs.release) || needs.changes.outputs.docker == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image (no push)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

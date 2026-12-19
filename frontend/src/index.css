@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "./frameer/src/styles/tokens.css";
+@import "./frameer/src/styles/base.css";
+@import "./frameer/src/styles/motion.css";
+@import "./frameer/src/styles/density.css";
+@import "./frameer/src/styles/hues.css";
+@import "./frameer/src/styles/shell.css";
+@import "./frameer/src/styles/phone.css";
+@import "./frameer/src/styles/paper.css";
+@import "./frameer/src/styles/empty.css";
+@import "./frameer/src/styles/clay.css";
+@import "./frameer/src/styles/signin.css";
+@import "./frameer/src/styles/parts.css";
+@import "./styles/fonts.css";
+@import "./styles/reel.css";
+
+@source "./frameer/src";

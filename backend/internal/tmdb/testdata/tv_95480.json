@@ -1,0 +1,144 @@
+{
+  "adult": false,
+  "backdrop_path": "/aVCQ0qaUyYtpWVdhiXcvMIyc2Ld.jpg",
+  "created_by": [
+    {"id": 1214423, "credit_id": "5d7f6e7e1c635b0011c4c1b6", "name": "Will Smith", "original_name": "Will Smith", "gender": 2, "profile_path": null}
+  ],
+  "episode_run_time": [],
+  "first_air_date": "2022-04-01",
+  "genres": [
+    {"id": 80, "name": "Misdaad"},
+    {"id": 18, "name": "Drama"},
+    {"id": 10759, "name": "Action & Adventure"}
+  ],
+  "homepage": "https://tv.apple.com/show/slow-horses/umc.cmc.2szz3fdt71tl1ulnbp8utgq5o",
+  "id": 95480,
+  "in_production": true,
+  "languages": ["en"],
+  "last_air_date": "2025-10-22",
+  "last_episode_to_air": {
+    "id": 6205991,
+    "name": "Hoe je een vos vangt",
+    "overview": "Lamb zet een val.",
+    "vote_average": 8.0,
+    "vote_count": 3,
+    "air_date": "2025-10-22",
+    "episode_number": 6,
+    "episode_type": "finale",
+    "production_code": "",
+    "runtime": 49,
+    "season_number": 5,
+    "show_id": 95480,
+    "still_path": "/qB1wHrSZtgv2c8b6L2V3zGgYHnd.jpg"
+  },
+  "name": "Slow Horses",
+  "next_episode_to_air": null,
+  "networks": [
+    {"id": 2552, "logo_path": "/4KAy34EHvRM25Ih8wb82AuGU7zJ.png", "name": "Apple TV+", "origin_country": ""}
+  ],
+  "number_of_episodes": 30,
+  "number_of_seasons": 5,
+  "origin_country": ["GB"],
+  "original_language": "en",
+  "original_name": "Slow Horses",
+  "overview": "Een team van Britse inlichtingenagenten dient in een stoffige afdeling van MI5, Slough House, waar carrières naartoe gaan om te sterven.",
+  "popularity": 81.442,
+  "poster_path": "/dnpatlJrEPiDSn5fzgzvxtiSnMo.jpg",
+  "production_companies": [
+    {"id": 11393, "logo_path": "/7qQvvt0oPygCqjkRqHB5VTGSDrv.png", "name": "See-Saw Films", "origin_country": "GB"}
+  ],
+  "seasons": [
+    {"air_date": "2022-04-01", "episode_count": 6, "id": 149512, "name": "Seizoen 1", "overview": "", "poster_path": "/wM3sKgEhEDN7RbH3G0q4tMyuZbE.jpg", "season_number": 1, "vote_average": 7.6},
+    {"air_date": "2022-12-02", "episode_count": 6, "id": 306437, "name": "Seizoen 2", "overview": "Het team onderzoekt de dood van een oude spion.", "poster_path": "/9Xc3mLs0dbn3VCcZGZFmNXH7uZO.jpg", "season_number": 2, "vote_average": 7.8}
+  ],
+  "spoken_languages": [{"english_name": "English", "iso_639_1": "en", "name": "English"}],
+  "status": "Returning Series",
+  "tagline": "",
+  "type": "Scripted",
+  "vote_average": 8.1,
+  "vote_count": 1123,
+  "alternative_titles": {
+    "results": [
+      {"iso_3166_1": "FR", "title": "Slow Horses : Les Chevaux lents", "type": ""},
+      {"iso_3166_1": "DE", "title": "Slow Horses - Ein Fall für Jackson Lamb", "type": ""},
+      {"iso_3166_1": "US", "title": "Slow Horses", "type": ""},
+      {"iso_3166_1": "GB", "title": "Slow Horses", "type": ""}
+    ]
+  },
+  "content_ratings": {
+    "results": [
+      {"descriptors": [], "iso_3166_1": "US", "rating": "TV-MA"},
+      {"descriptors": [], "iso_3166_1": "NL", "rating": "16"},
+      {"descriptors": [], "iso_3166_1": "DE", "rating": "16"}
+    ]
+  },
+  "credits": {
+    "cast": [
+      {"adult": false, "gender": 2, "id": 64, "known_for_department": "Acting", "name": "Gary Oldman", "original_name": "Gary Oldman", "popularity": 30.1, "profile_path": "/2v9FVVBUrrkW2m3QOcYkuhq9A6o.jpg", "character": "Jackson Lamb", "credit_id": "5d7f6f2b1c635b0011c4c3f1", "order": 0},
+      {"adult": false, "gender": 2, "id": 1229431, "known_for_department": "Acting", "name": "Jack Lowden", "original_name": "Jack Lowden", "popularity": 12.3, "profile_path": "/tJr1eF8ZKF9w0BtvSOKVkFj7BWP.jpg", "character": "River Cartwright", "credit_id": "5d7f6f4e1c635b0011c4c43c", "order": 1}
+    ],
+    "crew": [
+      {"adult": false, "gender": 2, "id": 1214423, "known_for_department": "Writing", "name": "Will Smith", "original_name": "Will Smith", "popularity": 2.1, "profile_path": null, "credit_id": "5d7f6e7e1c635b0011c4c1b6", "department": "Writing", "job": "Showrunner"}
+    ]
+  },
+  "external_ids": {
+    "imdb_id": "tt5875444",
+    "freebase_mid": null,
+    "freebase_id": null,
+    "tvdb_id": 382182,
+    "tvrage_id": null,
+    "wikidata_id": "Q107044318",
+    "facebook_id": null,
+    "instagram_id": "slowhorsesapple",
+    "twitter_id": null
+  },
+  "images": {
+    "backdrops": [
+      {"aspect_ratio": 1.778, "height": 2160, "iso_639_1": null, "file_path": "/aVCQ0qaUyYtpWVdhiXcvMIyc2Ld.jpg", "vote_average": 5.5, "vote_count": 4, "width": 3840}
+    ],
+    "logos": [
+      {"aspect_ratio": 4.2, "height": 400, "iso_639_1": "en", "file_path": "/fMpOcbDx2yv0ZdzJ8cbOIHrOnzx.png", "vote_average": 5.3, "vote_count": 2, "width": 1680}
+    ],
+    "posters": [
+      {"aspect_ratio": 0.667, "height": 3000, "iso_639_1": "nl", "file_path": "/dnpatlJrEPiDSn5fzgzvxtiSnMo.jpg", "vote_average": 5.2, "vote_count": 1, "width": 2000},
+      {"aspect_ratio": 0.667, "height": 3000, "iso_639_1": "en", "file_path": "/fQ0tDSXIJ1vTq7ZR6iN3iTgQRS2.jpg", "vote_average": 5.6, "vote_count": 6, "width": 2000}
+    ]
+  },
+  "recommendations": {
+    "page": 1,
+    "results": [
+      {"adult": false, "backdrop_path": "/rnXKNrSRvT5mJM7nQfJyWfcGWpV.jpg", "id": 80725, "name": "Bad Sisters", "original_language": "en", "original_name": "Bad Sisters", "overview": "Vijf zussen...", "poster_path": "/1ZbmZPn5qkxBUyFahcGJgTkDzfQ.jpg", "media_type": "tv", "genre_ids": [35, 18], "popularity": 25.1, "first_air_date": "2022-08-18", "vote_average": 7.9, "vote_count": 412, "origin_country": ["IE"]}
+    ],
+    "total_pages": 2,
+    "total_results": 40
+  },
+  "similar": {
+    "page": 1,
+    "results": [
+      {"adult": false, "backdrop_path": null, "genre_ids": [80], "id": 1408, "origin_country": ["US"], "original_language": "en", "original_name": "House", "overview": "", "popularity": 90.2, "poster_path": "/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg", "first_air_date": "2004-11-16", "name": "House", "vote_average": 8.6, "vote_count": 6000}
+    ],
+    "total_pages": 1,
+    "total_results": 1
+  },
+  "videos": {
+    "results": [
+      {"iso_639_1": "en", "iso_3166_1": "US", "name": "Season 5 Official Trailer", "key": "dQ1Xmn7JQc0", "site": "YouTube", "size": 1080, "type": "Trailer", "official": true, "published_at": "2025-08-20T16:00:00.000Z", "id": "64c1f3e0d9a5b100ae0f3b8a"}
+    ]
+  },
+  "watch/providers": {
+    "results": {
+      "NL": {
+        "link": "https://www.themoviedb.org/tv/95480-slow-horses/watch?locale=NL",
+        "flatrate": [
+          {"logo_path": "/mcbz1LgtErU9p4UdbZ0rG6RTWHX.jpg", "provider_id": 350, "provider_name": "Apple TV+", "display_priority": 6}
+        ]
+      },
+      "BE": {
+        "link": "https://www.themoviedb.org/tv/95480-slow-horses/watch?locale=BE",
+        "flatrate": [
+          {"logo_path": "/mcbz1LgtErU9p4UdbZ0rG6RTWHX.jpg", "provider_id": 350, "provider_name": "Apple TV+", "display_priority": 7}
+        ]
+      }
+    }
+  }
+}

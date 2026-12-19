@@ -1,0 +1,65 @@
+/*
+ * @file health.css
+ * @description Settings › Health and Tonight's health line: the summary card with its clay picture, the groups of
+ * check rows (a round state mark, the name and what was found, a note and the fix link on the right), and the one
+ * line above Tonight's shelves. State colours are Reel's state tokens; coral marks the links. Tokens only.
+ * Used by: HealthScreen, HealthLine.
+ */
+.hl-col { box-sizing: border-box; width: 100%; max-width: 860px; margin: 0 auto; padding: 26px 32px 48px; display: flex; flex-direction: column; gap: 22px; }
+
+.hl-summary {
+  display: flex; align-items: center; gap: 22px; padding: 18px 24px; border-radius: 22px;
+  background: linear-gradient(180deg, var(--paper), var(--paper-2)); border: 1px solid var(--line); box-shadow: var(--shadow-card);
+}
+.hl-picture { flex: none; width: 170px; height: 110px; }
+.hl-summary-text { flex: 1; min-width: 0; }
+.hl-summary-text h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.hl-summary-text p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.hl-summary-text .hl-when { margin-top: 6px; font-size: 12px; color: var(--ink-3); }
+.hl-error { margin: -8px 0 0; font-size: 12.5px; color: var(--reel-bad); }
+.hl-bar-note { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+
+.hl-kicker { margin: 0 0 8px 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.hl-card { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-list, 18px); background: var(--paper); overflow: hidden; }
+
+.hl-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; }
+.hl-row + .hl-row { border-top: 1px solid var(--line); }
+.hl-mark { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; color: var(--reel-ok); background: var(--reel-ok-soft); }
+.hl-row[data-tone='warn'] .hl-mark { color: var(--reel-warn); background: var(--reel-warn-soft); }
+.hl-row[data-tone='bad'] .hl-mark { color: var(--reel-bad); background: var(--reel-bad-soft); }
+.hl-row[data-tone='pending'] .hl-mark { color: var(--ink-2); background: var(--paper-3); }
+.hl-text { min-width: 0; }
+.hl-name { font-size: 14px; font-weight: 580; color: var(--ink); }
+.hl-sentence { margin: 1px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); overflow-wrap: anywhere; }
+.hl-row[data-tone='warn'] .hl-sentence { color: var(--reel-warn); }
+.hl-row[data-tone='bad'] .hl-sentence { color: var(--reel-bad); }
+.hl-pending { color: var(--ink-3); }
+.hl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12.5px; color: var(--ink-2); text-align: right; white-space: nowrap; }
+.hl-fix { color: var(--coral-ink); font-weight: 560; text-decoration: none; }
+.hl-fix:hover { text-decoration: underline; }
+.hl-fix:focus-visible { outline: 2px solid var(--coral-line); outline-offset: 2px; border-radius: 4px; }
+
+/* Tonight's line, above the shelves. */
+.hl-line {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 14px; border-radius: 14px;
+  background: var(--reel-warn-soft); color: var(--ink); font-size: 13.5px; text-decoration: none;
+}
+.hl-line[data-tone='bad'] { background: var(--reel-bad-soft); }
+.hl-line .hl-line-mark { flex: none; color: var(--reel-warn); display: grid; }
+.hl-line[data-tone='bad'] .hl-line-mark { color: var(--reel-bad); }
+.hl-line .hl-line-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-line .hl-line-more { color: var(--ink-2); }
+.hl-line .hl-line-where { flex: none; margin-left: auto; color: var(--coral-ink); font-weight: 560; white-space: nowrap; }
+.hl-line:hover .hl-line-where { text-decoration: underline; }
+.hl-line:focus-visible { outline: 2px solid var(--coral-line); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .hl-col { padding: 6px 16px 32px; gap: 18px; }
+  .hl-summary { flex-wrap: wrap; gap: 12px 16px; padding: 16px; }
+  .hl-picture { width: 120px; height: 78px; }
+  .hl-summary-text { flex: 1 1 160px; }
+  .hl-summary-text h2 { font-size: 19px; }
+  .hl-row { grid-template-columns: 30px minmax(0, 1fr); }
+  .hl-right { grid-column: 2; align-items: flex-start; text-align: left; white-space: normal; }
+  .hl-line .hl-line-where { display: none; }
+}

@@ -1,0 +1,34 @@
+{
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "mpeg4",
+            "profile": "Advanced Simple Profile",
+            "codec_type": "video",
+            "codec_tag_string": "XVID",
+            "width": 640,
+            "height": 352,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "25/1",
+            "avg_frame_rate": "25/1",
+            "bit_rate": "980123",
+            "disposition": {"default": 0}
+        },
+        {
+            "index": 1,
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bit_rate": "128000",
+            "disposition": {"default": 0}
+        }
+    ],
+    "format": {
+        "filename": "/media/films/Old Rip/old.rip.avi",
+        "format_name": "avi",
+        "duration": "5523.040000",
+        "size": "734003200",
+        "bit_rate": "1063212"
+    }
+}

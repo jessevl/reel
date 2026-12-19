@@ -1,0 +1,1025 @@
+/**
+ * @file player.css
+ * @description The player's look: always a dark picture surface (whatever the app theme), white type, coral for
+ * progress and the current choice, the Playback panel and Up next card. Rules: no new hex
+ * colours (white and black at an opacity, Frameer's --coral); bars respect the safe-area insets; on touch screens
+ * the buttons grow to 48 px and the volume slider steps aside (phones set volume with their buttons); subtitles are
+ * styled with ::cue and sized by data-cue on the root; when the bars hide, so does the pointer.
+ * Used by: PlayerScreen.tsx (imported once) for every component in this folder.
+ */
+
+.lp-root {
+  --lp-pad-x: max(18px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --lp-pad-top: max(14px, env(safe-area-inset-top, 0px));
+  --lp-pad-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  --lp-btn: 40px;
+  --lp-glass: rgba(18, 16, 15, 0.78);
+  --lp-line: rgba(255, 255, 255, 0.14);
+  --icon-bg: transparent;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: black;
+  color: white;
+  color-scheme: dark;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.lp-root.lp-hide {
+  cursor: none;
+}
+
+.lp-root :focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.lp-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+  z-index: 0;
+}
+
+.lp-video.is-idle {
+  visibility: hidden;
+}
+
+/* Subtitles */
+.lp-video::cue {
+  color: white;
+  background: rgba(0, 0, 0, 0.55);
+  font-family: inherit;
+  line-height: 1.3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.lp-root[data-cue='s'] .lp-video::cue {
+  font-size: 80%;
+}
+.lp-root[data-cue='m'] .lp-video::cue {
+  font-size: 100%;
+}
+.lp-root[data-cue='l'] .lp-video::cue {
+  font-size: 130%;
+}
+.lp-root[data-cue='xl'] .lp-video::cue {
+  font-size: 165%;
+}
+/* Lift the subtitles above the bottom bar while it shows (Chrome and Safari). */
+.lp-root.lp-show .lp-video::-webkit-media-text-track-container {
+  transform: translateY(-88px);
+  transition: transform 0.2s ease;
+}
+
+.lp-poster,
+.lp-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lp-gesture {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+/* Bars */
+.lp-top,
+.lp-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  padding-left: var(--lp-pad-x);
+  padding-right: var(--lp-pad-x);
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
+}
+.lp-hide .lp-top,
+.lp-hide .lp-bottom,
+.lp-hide .lp-upnext {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.lp-top {
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: var(--lp-pad-top);
+  padding-bottom: 40px;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), transparent);
+  pointer-events: none;
+}
+.lp-top > * {
+  pointer-events: auto;
+}
+.lp-top-title {
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
+}
+.lp-top-title b {
+  display: block;
+  font-size: 17px;
+  font-weight: 620;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lp-top-title span {
+  display: block;
+  font-size: 13px;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lp-top-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.lp-bottom {
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  padding-top: 70px;
+  padding-bottom: var(--lp-pad-bottom);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+}
+
+.lp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.lp-grow {
+  flex: 1;
+}
+
+.lp-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--lp-btn);
+  height: var(--lp-btn);
+  padding: 0 6px;
+  border-radius: 999px;
+  color: white;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.lp-icon:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.lp-icon:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lp-icon.is-on {
+  color: var(--coral);
+}
+.lp-dot {
+  position: absolute;
+  right: 7px;
+  bottom: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.lp-play {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: white;
+  color: rgba(17, 17, 17, 1);
+  cursor: pointer;
+  flex: none;
+}
+
+.lp-volume {
+  display: flex;
+  align-items: center;
+}
+.lp-volume-range {
+  width: 0;
+  opacity: 0;
+  accent-color: var(--coral);
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease;
+}
+.lp-volume:hover .lp-volume-range,
+.lp-volume:focus-within .lp-volume-range {
+  width: 90px;
+  opacity: 1;
+}
+
+.lp-time {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.lp-time-total {
+  opacity: 0.65;
+}
+
+/* Scrubber */
+.lp-scrub {
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+.lp-scrub-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: height 0.15s ease;
+}
+.lp-scrub:hover .lp-scrub-track,
+.lp-scrub.is-dragging .lp-scrub-track,
+.lp-scrub:focus-visible .lp-scrub-track {
+  height: 7px;
+}
+.lp-scrub-buf,
+.lp-scrub-played {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 4px;
+}
+.lp-scrub-buf {
+  background: rgba(255, 255, 255, 0.3);
+}
+.lp-scrub-played {
+  background: var(--coral);
+}
+.lp-scrub-tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.lp-scrub-knob {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.lp-scrub-label {
+  position: absolute;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--lp-glass);
+  border: 1px solid var(--lp-line);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.lp-scrub-chapter {
+  font-size: 11.5px;
+  opacity: 0.75;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Menus */
+.lp-menu-anchor {
+  position: relative;
+  display: flex;
+}
+
+/* A menu that opens under a top-bar button (Play on a TV). */
+.lp-menu.lp-menu-top {
+  top: calc(100% + 8px);
+  bottom: auto;
+  right: 0;
+}
+
+.lp-menu {
+  position: absolute;
+  right: var(--lp-pad-x);
+  bottom: calc(var(--lp-pad-bottom) + 88px);
+  z-index: 8;
+  display: grid;
+  gap: 2px;
+  min-width: 230px;
+  max-width: min(340px, calc(100vw - 32px));
+  max-height: min(60vh, 460px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--lp-glass);
+  border: 1px solid var(--lp-line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 13.5px;
+}
+.lp-menu-head {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+.lp-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+.lp-menu-item:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+.lp-menu-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lp-menu-item[aria-checked='true'] {
+  color: var(--coral);
+}
+.lp-menu-check {
+  width: 14px;
+  flex: none;
+}
+.lp-menu-label {
+  flex: 1;
+}
+.lp-menu-hint {
+  font-size: 11.5px;
+  opacity: 0.65;
+}
+.lp-menu-empty {
+  padding: 4px 10px 8px;
+  font-size: 12.5px;
+  opacity: 0.7;
+}
+.lp-menu-sizes {
+  display: flex;
+  gap: 6px;
+  padding: 4px 10px 8px;
+}
+.lp-chip {
+  min-width: 40px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lp-chip[aria-pressed='true'] {
+  background: var(--coral);
+}
+
+/* Playback panel */
+.lp-info {
+  position: absolute;
+  right: var(--lp-pad-x);
+  top: calc(var(--lp-pad-top) + 58px);
+  z-index: 6;
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100% - 220px);
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--lp-glass);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12.5px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.lp-info b {
+  font-size: 13px;
+}
+.lp-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lp-info-row span:first-child {
+  opacity: 0.65;
+  flex: none;
+}
+.lp-info-row span:last-child {
+  text-align: right;
+}
+.lp-info-reason {
+  line-height: 1.45;
+}
+.lp-info-summary {
+  font-size: 11.5px;
+  opacity: 0.65;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.lp-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--reel-ok-soft, rgba(108, 199, 149, 0.2));
+  color: rgba(155, 227, 185, 1);
+  font-weight: 560;
+}
+.lp-tag.is-bad {
+  background: rgba(240, 136, 119, 0.18);
+  color: rgba(240, 136, 119, 1);
+}
+
+/* Cards over the picture */
+.lp-center-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 8;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--lp-glass);
+  border: 1px solid var(--lp-line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.lp-fault {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lp-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.lp-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.lp-btn-primary {
+  background: white;
+  color: rgba(17, 17, 17, 1);
+}
+.lp-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+}
+.lp-btn-small {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.lp-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  border-top-color: var(--coral);
+  animation: lp-spin 0.9s linear infinite;
+  pointer-events: none;
+}
+@keyframes lp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lp-flash {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-50%);
+  animation: lp-fade 0.65s ease forwards;
+  pointer-events: none;
+}
+.lp-flash-left {
+  left: 14%;
+}
+.lp-flash-right {
+  right: 14%;
+}
+@keyframes lp-fade {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.lp-upnext {
+  position: absolute;
+  right: var(--lp-pad-x);
+  bottom: calc(var(--lp-pad-bottom) + 108px);
+  z-index: 6;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 10px 14px 10px 10px;
+  border-radius: 14px;
+  background: var(--lp-glass);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
+}
+.lp-upnext-pic {
+  width: 112px;
+  height: 63px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.1);
+}
+.lp-upnext-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.lp-upnext-text b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lp-upnext-when {
+  opacity: 0.7;
+}
+.lp-upnext-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* The picture is elsewhere (Chromecast, AirPlay) */
+.lp-elsewhere {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: black;
+}
+.lp-elsewhere .lp-backdrop {
+  opacity: 0.3;
+}
+.lp-elsewhere-text {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(460px, calc(100vw - 40px));
+  text-align: center;
+}
+.lp-elsewhere-text b {
+  font-size: 22px;
+  font-weight: 640;
+}
+.lp-elsewhere-text span {
+  font-size: 13.5px;
+  opacity: 0.75;
+}
+.lp-airplay {
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--lp-glass);
+}
+
+/* Can't play here */
+.lp-unplayable {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--lp-pad-top) + 64px) var(--lp-pad-x) var(--lp-pad-bottom);
+  overflow-y: auto;
+  background: black;
+}
+.lp-unplayable .lp-backdrop {
+  position: fixed;
+  opacity: 0.28;
+}
+.lp-unplayable-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  max-width: 560px;
+  text-align: center;
+}
+.lp-unplayable-title {
+  font-size: 28px;
+  font-weight: 680;
+  line-height: 1.15;
+}
+.lp-unplayable-sub {
+  margin-top: -4px;
+  opacity: 0.75;
+}
+.lp-unplayable-head {
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 620;
+}
+.lp-unplayable-reason {
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+.lp-note {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  opacity: 0.6;
+}
+
+/* Touch screens: bigger targets, no volume slider. */
+@media (pointer: coarse) {
+  .lp-root {
+    --lp-btn: 48px;
+  }
+  .lp-play {
+    width: 54px;
+    height: 54px;
+  }
+  .lp-volume-range {
+    display: none;
+  }
+  .lp-scrub {
+    height: 30px;
+  }
+  .lp-scrub-knob {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Narrow screens (a phone held upright): ±10 s is a double tap, volume is the phone's buttons; speed and picture
+   in picture wait for a wider screen. */
+@media (max-width: 560px) {
+  .lp-root {
+    --lp-btn: 42px;
+  }
+  .lp-wide {
+    display: none;
+  }
+  .lp-row {
+    gap: 2px;
+  }
+  .lp-time {
+    font-size: 12px;
+    margin-left: 2px;
+  }
+  .lp-top-title b {
+    font-size: 15px;
+  }
+  .lp-unplayable-title {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-spinner {
+    animation-duration: 2.5s;
+  }
+  .lp-flash {
+    animation: none;
+  }
+}
+
+.lp-blank {
+  display: grid;
+  place-items: center;
+}
+
+/* Subtitle timing (Timing.tsx): a wider popover over the controls, on the same dark glass as the menus. */
+.lp-timing {
+  width: min(380px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(80vh, 620px);
+  padding: 18px;
+  gap: 16px;
+  border-radius: 20px;
+}
+.lp-timing-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.lp-timing-head b {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lp-timing-head span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.lp-timing-offset {
+  display: grid;
+  gap: 10px;
+}
+.lp-timing-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+}
+.lp-timing-scale span {
+  opacity: 0.75;
+}
+.lp-timing-scale output {
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+/* The slider: a centre mark and a coral fill from the centre to the thumb. */
+.lp-timing-track {
+  position: relative;
+  height: 18px;
+}
+.lp-timing-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) var(--from), var(--coral) var(--from), var(--coral) var(--to), rgba(255, 255, 255, 0.2) var(--to));
+}
+.lp-timing-track::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+.lp-timing-track input {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.lp-timing-track input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.lp-timing-track input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.lp-timing-track input:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.lp-timing-steps {
+  display: flex;
+  gap: 6px;
+}
+.lp-timing-btn,
+.lp-timing-rate select {
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.lp-timing-btn {
+  flex: 1;
+  cursor: pointer;
+}
+.lp-timing-btn:hover,
+.lp-timing-listen:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.lp-timing-listen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.lp-timing-listen.is-armed {
+  border-color: var(--coral);
+  background: rgba(232, 112, 95, 0.22);
+}
+.lp-timing-line {
+  margin: -8px 0 0;
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.lp-timing-link {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.lp-timing-rate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.lp-timing-rate span {
+  flex: 1;
+  opacity: 0.85;
+}
+.lp-timing-rate select {
+  padding: 0 8px;
+}
+.lp-timing-rate option {
+  color: black;
+}
+.lp-timing-scope {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.lp-timing-scope label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lp-timing-scope input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--coral);
+}
+.lp-timing-scope input:disabled + span {
+  opacity: 0.5;
+}
+.lp-timing-note {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.lp-timing-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.lp-timing-ghost,
+.lp-timing-save {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: white;
+  cursor: pointer;
+}
+.lp-timing-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+}
+.lp-timing-save {
+  border: 0;
+  background: var(--coral-strong, var(--coral));
+  font-weight: 600;
+}
+.lp-timing-ghost:disabled,
+.lp-timing-save:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

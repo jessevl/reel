@@ -1,0 +1,34 @@
+/*
+ * @file sign-in-art.css
+ * @description The sign-in art's layout and motion (SignInArt): a box in the middle of the coral field, the mark at its
+ * centre and the clay things placed by percent, each rising 12 px and settling on its own beat with its resting tilt,
+ * a soft shadow under each that tightens and fades as it rises. Still with reduced motion.
+ * Used by: SignInArt.
+ */
+.sa-box { position: relative; width: min(46vw, 660px); height: min(68vh, 580px); margin-top: -36px; }
+.sa-thing, .sa-mark { position: absolute; transform: translate(-50%, -50%); }
+.sa-thing { aspect-ratio: 1; }
+.sa-pic {
+  position: absolute; inset: 0;
+  transform: rotate(var(--sa-tilt));
+  animation: sa-rise var(--sa-beat) var(--ease-in-out, ease-in-out) infinite; animation-delay: var(--sa-delay);
+}
+.sa-mark { left: 50%; top: 47%; width: 260px; height: 260px; --sa-beat: 7s; --sa-delay: -1s; --sa-tilt: 0deg; }
+.sa-mark-body { animation: sa-rise var(--sa-beat) var(--ease-in-out, ease-in-out) infinite; animation-delay: var(--sa-delay); }
+.sa-shadow {
+  position: absolute; left: 18%; right: 18%; bottom: -10%; height: 9%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--coral-strong) 34%, transparent), transparent);
+  animation: sa-shade var(--sa-beat) var(--ease-in-out, ease-in-out) infinite; animation-delay: var(--sa-delay);
+}
+.sa-mark .sa-shadow { left: 14%; right: 14%; bottom: -12%; height: 10%; }
+@keyframes sa-rise {
+  0%, 100% { transform: translateY(0) rotate(var(--sa-tilt)); }
+  50% { transform: translateY(-12px) rotate(calc(var(--sa-tilt) + 2deg)); }
+}
+@keyframes sa-shade {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.82); opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sa-pic, .sa-mark-body, .sa-shadow { animation: none; }
+}

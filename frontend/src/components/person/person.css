@@ -1,0 +1,60 @@
+/*
+ * @file person.css
+ * @description A person's page: the portrait beside the name, facts, biography and chips, the Often works with card
+ * on the right (below Known for on a phone), and the filmography as a list grouped by decade. Tokens only.
+ * Used by: PersonScreen.
+ */
+.pp-head { display: grid; grid-template-columns: 180px minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+.pp-portrait { width: 180px; }
+.pp-portrait .reel-pic { border-radius: 16px; box-shadow: var(--shadow-card); }
+.pp-about { display: grid; gap: 10px; padding-top: 4px; min-width: 0; }
+.pp-known { font-size: 13px; color: var(--ink-2); }
+.pp-about h1 { margin: 0; font-size: 40px; font-weight: 740; letter-spacing: -0.03em; line-height: 1.05; }
+.pp-facts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--ink-2); }
+.pp-bio { margin: 0; font-size: 14.5px; line-height: 1.6; max-width: 70ch; color: var(--ink); }
+
+.pp-often { border: 1px solid var(--line); border-radius: var(--radius-list, 18px); padding: 14px 16px; display: grid; gap: 10px; background: var(--paper); }
+.pp-often h2 { margin: 0; font-size: 13px; font-weight: 640; }
+.pp-often ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pp-often-row { display: flex; gap: 10px; align-items: center; color: inherit; text-decoration: none; border-radius: 10px; padding: 2px; }
+.pp-often-row:hover .pp-often-name { text-decoration: underline; }
+.pp-face { width: 36px; height: 36px; flex: none; border-radius: 999px; overflow: hidden; }
+.pp-face .reel-pic { width: 36px; height: 36px; border-radius: 999px; aspect-ratio: auto; }
+.pp-face .reel-pic-fallback { place-items: center !important; padding: 0 !important; font-size: 12px !important; }
+.pp-often-text { min-width: 0; display: grid; }
+.pp-often-name { font-size: 13.5px; font-weight: 560; }
+.pp-often-what { font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+.pp-film-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.pp-film-head .reel-chips { min-width: 0; max-width: 100%; }
+.pp-film-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pp-film-head h2 { margin: 0; font-size: 15px; font-weight: 620; }
+.pp-film ul { list-style: none; margin: 0; padding: 0; }
+.pp-film > div + div { border-top: 1px solid var(--line); }
+.pp-decade { padding: 12px 14px 6px; font-size: 12px; font-weight: 650; color: var(--ink-2); letter-spacing: 0.04em; }
+.pp-line { display: grid; grid-template-columns: 52px 34px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+.pp-year { font-size: 12.5px; color: var(--ink-2); }
+.pp-line-pic { display: block; width: 34px; }
+.pp-line-pic .reel-pic { border-radius: 6px; }
+.pp-line-text { min-width: 0; display: grid; }
+.pp-line-title { font-size: 14px; font-weight: 560; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-line-title:hover { text-decoration: underline; }
+.pp-line-what { font-size: 12.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-line-state { display: flex; justify-content: flex-end; }
+.pp-add {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border-radius: 999px; font: inherit;
+  font-size: 12.5px; font-weight: 560; color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); cursor: pointer; text-decoration: none;
+}
+.pp-add:hover { background: var(--hover); }
+.pp-add:disabled { opacity: 0.6; cursor: progress; }
+
+@media (max-width: 1100px) { .pp-head { grid-template-columns: 150px minmax(0, 1fr); } .pp-portrait { width: 150px; } .pp-head .pp-often { grid-column: 1 / -1; } }
+@media (max-width: 768px) {
+  .pp-head { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+  .pp-portrait { width: 112px; }
+  .pp-about h1 { display: none; }
+  .pp-film-head { display: grid; }
+  .pp-head .pp-bio { grid-column: 1 / -1; }
+  .pp-line { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; padding: 8px 10px; }
+  .pp-year { display: none; }
+}
