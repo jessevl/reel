@@ -4,7 +4,7 @@
 # Settings › Indexers. Under Yard, install Reel from Yard instead: it wires all of this.
 services:
   reel:
-    image: ghcr.io/jessevl/reel:0.2.12
+    image: ghcr.io/jessevl/reel:0.2.13
     restart: unless-stopped
     ports:
       - "3014:3014"
