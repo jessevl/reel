@@ -33,4 +33,5 @@ The play mark is the moving part (`m1`; Frameer's `styles/suite-mark.css`, impor
 `npm run icons` (in `frontend/`) writes them. The SVGs are always written. The PNGs need `sharp`, which is not one of Reel's dependencies: install it, or point `SHARP_FROM` at the `package.json` of a project that has it.
 
 - `app-icon.svg`, `app-icon-maskable.svg`: Full on the home tile; `app-icon-no-backdrop.svg`: Full; `app-icon-rail.svg`: Paper; `app-icon-small.svg`: Tile; `app-icon-outline.svg`: Mono; `favicon.svg`: the adaptive favicon;
-- `icon-16.png` Tile; `icon-32.png`, `icon-48.png` Paper; `favicon.png` Tile; `icon-72` … `icon-512.png`, `icon-maskable-*.png`, `icon-dark-*.png`: the manifest and the iOS home screen.
+- `icon-16.png` Tile; `icon-32.png`, `icon-48.png` Paper; `favicon.png` Tile; `icon-72` … `icon-512.png`, `icon-maskable-*.png`, `icon-dark-*.png`: the manifest and the iOS home screen;
+- `icon-no-backdrop-192.png`, `icon-no-backdrop-512.png`: Full, for the manifest's `any` icons, which Windows shows as they are.
